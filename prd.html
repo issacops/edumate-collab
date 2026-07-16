@@ -1,0 +1,1661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adaptive Career Intelligence &mdash; PRD v1.2</title>
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* ── Design System v2: Editorial Monograph ── */
+
+:root {
+  --ink:        #1A1D24;        /* deep cool ink */
+  --ink-soft:   #4D525C;        /* secondary ink */
+  --ink-dark:   #12141A;        /* headings, darkest tone */
+  --paper:      #F4F1EA;        /* warm cream page bg (body) */
+  --surface:    #FEFBF5;        /* page card surface */
+  --accent:     #9E3B27;        /* deep rust — primary accent */
+  --accent-deep:#7A2D1F;        /* darker rust */
+  --accent-mist:#F5E8E0;        /* pale rust wash for fills */
+  --secondary:  #3F6B5E;        /* forest sage — secondary accent */
+  --secondary-mist: #E8F0EB;   /* pale sage wash */
+  --rule:       #D4CEC2;        /* hairline rules */
+  --rule-fine:  #EAE4D8;        /* finer rules */
+  --muted:      #8A8579;        /* captions, meta */
+  --note:       #6E6557;
+
+  /* Legacy aliases for back-compat with existing class definitions */
+  --brass:       #9E3B27;
+  --brass-deep:  #7A2D1F;
+  --brass-mist:  #F5E8E0;
+  --steel:       #3F6B5E;
+  --steel-pale:  #E8F0EB;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: #DFD9CC;
+  color: var(--ink);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "kern" 1, "liga" 1, "onum" 1;
+  padding: 32px 0;
+}
+
+/* Mono-line paper */
+.page {
+  max-width: 820px;
+  margin: 28px auto;
+  background: var(--surface);
+  padding: 78px 90px;
+  box-shadow:
+    0 1px 0 rgba(0,0,0,0.05),
+    0 4px 24px rgba(50, 36, 22, 0.12),
+    0 24px 80px rgba(20, 14, 6, 0.10);
+  position: relative;
+  page-break-after: always;
+}
+
+/* ── Typography ── */
+
+h1, h2, h3, h4, h5 {
+  font-family: 'Playfair Display', 'Georgia', serif;
+  color: var(--ink-dark);
+  letter-spacing: -0.005em;
+  font-weight: 500;
+}
+
+h1 {
+  font-size: 44px;
+  line-height: 1.05;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+h2 {
+  font-size: 30px;
+  line-height: 1.15;
+  font-weight: 600;
+  margin: 18px 0 28px;
+}
+
+h3 {
+  font-size: 19px;
+  line-height: 1.3;
+  margin: 36px 0 14px;
+  font-weight: 600;
+}
+
+h4 {
+  font-size: 15px;
+  line-height: 1.35;
+  margin: 28px 0 10px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  letter-spacing: 0.01em;
+}
+
+/* Body copy: serif, justified-left only, generous leading */
+p {
+  font-family: 'Source Serif 4', 'Georgia', serif;
+  font-size: 15.5px;
+  line-height: 1.75;
+  margin-bottom: 18px;
+  color: var(--ink);
+  font-weight: 400;
+  hyphens: auto;
+}
+
+p + p { text-indent: 0; }
+
+strong  { font-weight: 600; color: var(--ink-dark); }
+em      { font-style: italic; }
+small   { font-size: 12.5px; color: var(--muted); }
+
+a { color: var(--brass-deep); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 0.5px; }
+
+/* Section numbering, marginalia */
+.section-num {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--brass-deep);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 6px;
+}
+
+h2::before {
+  content: '';
+  display: block;
+  width: 28px;
+  height: 1px;
+  background: var(--brass);
+  margin-bottom: 18px;
+}
+
+/* Drop cap on first paragraph after an h2 section header */
+.page h2 + p::first-letter {
+  font-family: 'Playfair Display', serif;
+  font-size: 58px;
+  font-weight: 700;
+  float: left;
+  line-height: 0.82;
+  margin: 6px 9px 0 0;
+  color: var(--accent-deep);
+  font-feature-settings: "kern" 0, "liga" 0;
+}
+
+/* Suppress drop cap where the first paragraph is an epigraph or
+   a special element rather than the chapter opening */
+.page h2 + p.epigraph::first-letter {
+  font-size: inherit;
+  font-weight: inherit;
+  float: none;
+  margin: 0;
+  color: inherit;
+  font-family: inherit;
+}
+
+/* Pull quote */
+.pullquote {
+  margin: 36px 8px;
+  padding: 0 0 0 24px;
+  border-left: 2px solid var(--brass);
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 20px;
+  line-height: 1.45;
+  color: var(--ink-dark);
+  font-weight: 500;
+}
+.pullquote cite {
+  display: block;
+  font-family: 'Inter', sans-serif;
+  font-style: normal;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 12px;
+  font-weight: 600;
+}
+
+/* Small italic epigraph at start of chapter */
+.epigraph {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  margin: 8px 0 24px;
+  max-width: 70%;
+  border-left: 0;
+}
+
+/* ── Cover ── */
+
+.cover-imprint {
+  position: absolute;
+  top: 76px;
+  right: 90px;
+  font-family: 'Inter', sans-serif;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--brass-deep);
+  text-align: right;
+  line-height: 1.7;
+}
+
+.cover-body { margin-top: 110px; }
+
+.cover-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--brass-deep);
+  margin-bottom: 18px;
+  display: block;
+}
+.cover-title {
+  font-size: 56px;
+  line-height: 1.02;
+  font-weight: 600;
+  margin-bottom: 18px;
+  max-width: 540px;
+}
+.cover-subtitle {
+  font-family: 'Source Serif 4', serif;
+  font-size: 19px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  margin-bottom: 50px;
+  max-width: 520px;
+}
+.cover-rule {
+  width: 64px; height: 1px;
+  background: var(--brass);
+  margin-bottom: 36px;
+}
+.cover-meta {
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  color: var(--ink-soft);
+  line-height: 1.95;
+  max-width: 360px;
+}
+.cover-meta dt {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--brass-deep);
+  margin-top: 14px;
+}
+.cover-meta dd { margin: 0 0 4px; font-weight: 500; }
+.cover-meta dd:last-child { margin-bottom: 14px; }
+.cover-status {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 5px 14px;
+  border: 1px solid var(--brass);
+  font-family: 'Inter', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--brass-deep);
+}
+
+.cover-toc {
+  margin-top: 64px;
+  border-top: 1px solid var(--rule);
+  padding-top: 22px;
+}
+.cover-toc p {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.20em;
+  text-transform: uppercase;
+  color: var(--brass-deep);
+  margin-bottom: 12px;
+}
+.cover-toc ol {
+  list-style: none;
+  font-family: 'Source Serif 4', serif;
+  font-size: 14px;
+  line-height: 1.95;
+  columns: 1;
+}
+.cover-toc li {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px dotted var(--rule-fine);
+  padding: 5px 0;
+}
+.cover-toc li span:first-child { color: var(--ink); }
+.cover-toc li span:last-child  { color: var(--brass-deep); font-family: 'Inter', sans-serif; font-size: 10.5px; font-weight: 600; padding-top: 2px; }
+
+/* ── Decisions: subtle margin notes ── */
+
+.decision {
+  margin: 26px 0;
+  padding: 14px 0 14px 22px;
+  border-left: 1px solid var(--brass);
+  font-family: 'Source Serif 4', serif;
+  font-style: italic;
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  line-height: 1.6;
+  break-inside: avoid;
+}
+.decision .dec-marker {
+  display: block;
+  font-family: 'Inter', sans-serif;
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--brass-deep);
+  margin-bottom: 6px;
+}
+.decision .rec {
+  display: block;
+  font-style: normal;
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px dotted var(--rule);
+}
+.decision .rec b { color: var(--brass-deep); font-weight: 700; letter-spacing: 0.10em; text-transform: uppercase; font-size: 9.5px; }
+
+/* Open Decisions recap at chapter end */
+.open-decisions {
+  margin-top: 36px;
+  border-top: 1px solid var(--rule-fine);
+  border-bottom: 1px solid var(--rule-fine);
+  padding: 14px 0;
+  break-inside: avoid;
+}
+.open-decisions p {
+  font-family: 'Inter', sans-serif;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--brass-deep);
+  margin-bottom: 10px;
+}
+.open-decisions ul { list-style: none; padding: 0; margin: 0; }
+.open-decisions li {
+  font-family: 'Source Serif 4', serif;
+  font-size: 13px;
+  color: var(--ink);
+  padding: 3px 0 3px 16px;
+  position: relative;
+  line-height: 1.6;
+}
+.open-decisions li::before {
+  content: '\2014';
+  position: absolute;
+  left: 0;
+  color: var(--brass);
+}
+.open-decisions li b {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  color: var(--brass-deep);
+  letter-spacing: 0.04em;
+  font-size: 11px;
+  margin-right: 4px;
+}
+
+/* ── Tables ──  hairline, editorial, no fills */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 26px 0;
+  font-family: 'Source Serif 4', serif;
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+thead th {
+  text-align: left;
+  font-family: 'Inter', sans-serif;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--brass-deep);
+  padding: 6px 14px 10px 0;
+  border-bottom: 1px solid var(--ink-dark);
+}
+tbody td {
+  padding: 13px 14px 13px 0;
+  border-bottom: 1px solid var(--rule-fine);
+  vertical-align: top;
+}
+tbody tr:last-child td { border-bottom: 0; }
+
+/* Glyph reference: serif, slightly smaller */
+table.glyph-table { font-size: 12.5px; }
+table.glyph-table td:first-child {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 600;
+  color: var(--brass-deep);
+  width: 16%;
+  font-size: 12px;
+}
+table.glyph-table td:nth-child(2) {
+  font-style: italic;
+  color: var(--ink-soft);
+  width: 18%;
+}
+
+/* ── Equations: figures with captions ── */
+
+figure.eq {
+  margin: 30px 0;
+  padding: 24px 28px 16px;
+  background: #F5E8E0;
+  border: 1px solid var(--rule-fine);
+  border-radius: 2px;
+  break-inside: avoid;
+  text-align: center;
+}
+figure.eq .formula {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13.5px;
+  line-height: 1.9;
+  color: var(--ink-dark);
+  overflow-x: auto;
+  white-space: normal;
+}
+figure.eq .formula .frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 4px;
+}
+figure.eq .formula .frac > .num { border-bottom: 1px solid var(--ink-dark); padding: 0 6px 2px; }
+figure.eq .formula .frac > .den { padding: 2px 6px 0; }
+figure.eq .formula sub { font-size: 0.78em; }
+figure.eq .formula sup { font-size: 0.78em; }
+figure.eq figcaption {
+  display: block;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dotted var(--rule);
+  font-family: 'Source Serif 4', serif;
+  font-style: italic;
+  font-size: 12px;
+  color: var(--muted);
+  text-align: left;
+  line-height: 1.55;
+}
+figure.eq figcaption b {
+  font-family: 'Inter', sans-serif;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 9.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--brass-deep);
+  display: block;
+  margin-bottom: 4px;
+}
+
+/* ── Code figure ── */
+figure.code {
+  margin: 30px 0;
+  break-inside: avoid;
+  background: #1A1814;
+  color: #E8E2D2;
+  border-radius: 3px;
+  padding: 22px 26px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  line-height: 1.7;
+  overflow-x: auto;
+  white-space: pre-wrap;
+}
+figure.code figcaption {
+  font-family: 'Inter', sans-serif;
+  font-size: 9.5px;
+  letter-spacing: 0.20em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #9E3B27;
+  margin-bottom: 14px;
+  display: block;
+  border-bottom: 1px solid rgba(176, 138, 79, 0.25);
+  padding-bottom: 10px;
+}
+figure.code .kw   { color: #C97A5C; font-weight: 600; }
+figure.code .var  { color: #C9CBDD; }
+figure.code .com  { color: #8A8579; font-style: italic; }
+figure.code .lab  { color: #9E3B27; font-weight: 600; }
+figure.code .hl   { color: #C97A5C; font-weight: 600; }
+
+/* ── Figures (diagrams) ── */
+
+figure.diagram {
+  margin: 34px 0;
+  padding: 24px 0 16px;
+  text-align: center;
+  break-inside: avoid;
+  border-top: 1px solid var(--rule-fine);
+  border-bottom: 1px solid var(--rule-fine);
+}
+figure.diagram svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+figure.diagram figcaption {
+  display: block;
+  margin-top: 14px;
+  font-family: 'Source Serif 4', serif;
+  font-style: italic;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+figure.diagram figcaption b {
+  font-family: 'Inter', sans-serif;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 9.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--brass-deep);
+  margin-right: 8px;
+}
+
+/* Worked-example: a "Case study" figure */
+figure.case {
+  margin: 32px 0;
+  padding: 22px 26px;
+  background: #F5E8E0;
+  border: 1px solid var(--rule-fine);
+  border-radius: 2px;
+  break-inside: avoid;
+}
+figure.case > figcaption {
+  font-family: 'Inter', sans-serif;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.20em;
+  text-transform: uppercase;
+  color: var(--brass-deep);
+  margin-bottom: 14px;
+  display: block;
+  padding-bottom: 10px;
+  border-bottom: 1px dotted var(--rule);
+}
+figure.case .case-body {
+  font-family: 'Source Serif 4', serif;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+figure.case .case-calc {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11.5px;
+  line-height: 1.9;
+  color: var(--ink-dark);
+  white-space: pre-wrap;
+  background: #FFFFFF;
+  padding: 16px 18px;
+  border: 1px solid var(--rule-fine);
+  border-radius: 2px;
+  margin: 10px 0;
+  overflow-x: auto;
+}
+figure.case .case-calc .hl { color: var(--brass-deep); font-weight: 600; }
+figure.case .case-note {
+  font-family: 'Source Serif 4', serif;
+  font-style: italic;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 10px;
+  line-height: 1.55;
+}
+
+/* Article-section nav section header */
+.article-head {
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 12px;
+  margin-bottom: 24px;
+}
+
+/* Inline code */
+code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px;
+  background: #F4EFE0;
+  padding: 1px 6px;
+  border-radius: 2px;
+  color: var(--ink-dark);
+}
+
+/* Small horizontal rule */
+.divider {
+  height: 1px;
+  background: var(--rule);
+  margin: 40px 0;
+  border: 0;
+}
+
+/* Footnote-style closing */
+.imprint {
+  margin-top: 50px;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+  font-family: 'Inter', sans-serif;
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: center;
+  font-weight: 600;
+}
+
+/* ── Print ── */
+@page { size: A4; margin: 16mm 14mm 18mm; }
+@media print {
+  body { background: #fff; padding: 0; }
+  .page {
+    box-shadow: none;
+    margin: 0;
+    max-width: 100%;
+    padding: 0;
+    page-break-after: always;
+  }
+  figure.eq, figure.code, figure.diagram, figure.case, .decision, .open-decisions, table, figure.diagram svg { break-inside: avoid; }
+  /* Print hygiene: no orphans/widows, keep headings attached to following text */
+  p { orphans: 3; widows: 3; }
+  h2, h3, h4 { orphans: 4; widows: 4; break-after: avoid; }
+  tr, li { break-inside: avoid; }
+  /* Drop cap and pull-quote never stranded at page bottom */
+  .pullquote, .epigraph { break-inside: avoid; }
+  /* Don't let a heading be the last thing on a page */
+  h2 + p, h3 + p, h4 + p { break-before: avoid; }
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════ COVER ════════════ -->
+<div class="page">
+  <div class="cover-imprint">
+    MVP&nbsp;Daddy&nbsp;Labs<br>
+    PRD&nbsp;&middot;&nbsp;Vol.&nbsp;I
+  </div>
+
+  <div class="cover-body">
+    <span class="cover-label">Product Requirements</span>
+    <h1 class="cover-title">Adaptive Career&nbsp;Intelligence.</h1>
+    <p class="cover-subtitle">A psychometric engine that asks fewer, sharper questions, reconciles every framework into one explainable model, and tells the sales floor &mdash; in real time &mdash; which student is worth talking to next.</p>
+    <div class="cover-rule"></div>
+
+    <dl class="cover-meta">
+      <dt>Prepared for</dt>
+      <dd>EduMate</dd>
+      <dt>Prepared by</dt>
+      <dd>MVP Daddy Labs</dd>
+      <dt>Issue</dt>
+      <dd>16 July 2026 &middot; Version 1.2</dd>
+      <dt>Classification</dt>
+      <dd>Confidential &mdash; Technical Specification</dd>
+    </dl>
+    <div class="cover-status">For client review &amp; workshop</div>
+
+    <div class="cover-toc">
+      <p>Contents</p>
+      <ol>
+        <li><span>Executive Summary</span><span>02</span></li>
+        <li><span>What&rsquo;s Wrong With the Static Questionnaire</span><span>03</span></li>
+        <li><span>The Four Pillars</span><span>04</span></li>
+        <li><span>Algorithm &amp; Engine Deep Dive</span><span>05</span></li>
+        <li><span>Technical Architecture</span><span>09</span></li>
+        <li><span>Command Center &amp; Engagement</span><span>10</span></li>
+        <li><span>Success Metrics &amp; Roadmap</span><span>11</span></li>
+        <li><span>Open Decisions &mdash; Workshop Tracker</span><span>12</span></li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ 1. EXECUTIVE SUMMARY ════════════ -->
+<div class="page">
+  <span class="section-num">Section 1</span>
+  <h2>Executive Summary</h2>
+
+  <p>The career-guidance survey as we know it is broken in three places at once: it asks every student the same number of questions regardless of how confident the profile already is, it treats personality/interest/aptitude instruments as if they were separate conversations, and it hands the counselor three reports that don&rsquo;t talk to one another. The platform this document specifies resolves all three failures from a single architectural foundation. We start by trusting the math more than we trust the questionnaire.</p>
+
+  <p>Three upgrades define the engagement. The first is an <strong>adaptive assessment engine</strong> that runs a Multidimensional Computerized Adaptive Test (MCAT) under a Bayesian posterior estimator &mdash; it asks a confident student perhaps thirty questions and a confused one perhaps seventy, and locks the profile only when every trait axis crosses its own precision target. The second is a <strong>dynamic correlation engine</strong> that maps every psychometric framework &mdash; current or future &mdash; into a single universal latent space, so recommendations are framework-agnostic and explainable down to the contributing axis. The third is a <strong>live engagement command center</strong> that turns QR check-ins, webinar attendance, and report-open telemetry into a rolling per-student score that queues the warmest leads for the counselor in real time.</p>
+
+  <div class="pullquote">
+    &ldquo;The static 170-item form asks the confident student and the confused student the same number of questions &mdash; the opposite of what an assessment should do.&rdquo;
+    <cite>Project thesis</cite>
+  </div>
+
+  <p>Built on MVP Daddy Labs&rsquo; prior work delivering SkyHigh Edu Intelligence, this document is the technical and algorithmic specification of the three upgrades. It is structured to be read end to end by an engineering team, but each chapter ends with an <em>Open Decisions</em> recap so the client can confirm or amend the build choices in one pass. The violet-free decision notes in the margin carry MVP Daddy Labs&rsquo; recommendation for each line item.</p>
+
+  <div class="open-decisions">
+    <p>Open Decisions &mdash; this chapter</p>
+    <ul>
+      <li><b>D-1.1</b> Three-upgrade scope and three-phase sequencing &mdash; confirm or amend before build.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ════════════ 2. PROBLEM STATEMENT ════════════ -->
+<div class="page">
+  <span class="section-num">Section 2</span>
+  <h2>What&rsquo;s Wrong With the Static Questionnaire</h2>
+
+  <p class="epigraph">It is a forty-five-minute questionnaire. By question seventy, the student is speed-reading. By question one-fifty, they are guessing &mdash; not from knowledge, but to be done with it.</p>
+
+  <p>Static instruments treat every respondent identically. The student whose profile sharpens at question twenty spends another forty questions confirming what the engine already knows; the student whose profile is genuinely ambiguous gets the same fixed battery and exits the test with three or four traits still unresolved. Field completion rates on 170-item forms rarely clear sixty percent, and the students we lose are disproportionately the ones who would have benefited most from careful probing &mdash; the very population a career-guidance product exists to serve.</p>
+
+  <p>A second failure sits at the <em>interpretation</em> layer. MBTI answers one question, RIASEC answers another, an aptitude battery answers a third. Used in isolation they are each useful; used together without reconciliation they look like noise, and the counselor is left holding three reports that disagree in ways no one can defend to a parent. Legacy models also fail silently when modern requirements arrive &mdash; a 21st-century digital-competency framework introduced today has nowhere to live in an instrument designed in the 1990s.</p>
+
+  <p>The third failure is downstream of the first two. Once the profile is noisy, the matching is generic. The student who would thrive in a collaborative, project-based European master&rsquo;s is pushed toward a competitive, exam-weighted North American program not because the fit is better but because the recommender was trained on popularity and budget alone. The output of a career tool is only as honest as the matching it sits on.</p>
+
+  <div class="pullquote">
+    All three failures trace to one root cause: data that is neither adaptive at collection nor reconciled at interpretation.
+    <cite>Ignoring that is why existing tools feel generic.</cite>
+  </div>
+
+  <p>The platform resolves all three failures from a single architectural choice: a probabilistic trait model at the collection layer, and one universal latent space at the interpretation layer. The same engine that shortens the test also makes the recommendation explainable. We did not want to bolt the second improvement on top of the first &mdash; both come from the same machine.</p>
+
+  <div class="open-decisions">
+    <p>Open Decisions &mdash; this chapter</p>
+    <ul>
+      <li><b>D-2.1</b> Confirm the three-failure framing matches the client&rsquo;s lived experience with current tools before build begins.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ════════════ 3. PRODUCT PILLARS ════════════ -->
+<div class="page">
+  <span class="section-num">Section 3</span>
+  <h2>The Four Pillars</h2>
+
+  <p>The platform is partitioned into four technical pillars that map cleanly onto engineering subsystems. None is decorative; each pillar owns a distinct user-facing outcome and a distinct failure mode if underbuilt. We list them here for vocabulary &mdash; the bulk of the specification lives in &sect;4.</p>
+
+  <table>
+    <thead><tr><th style="width:24%">Pillar</th><th style="width:76%">Function</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>A &mdash; Adaptive Assessment</strong></td>
+        <td>Delivers a calibrated baseline of 50&ndash;70 items through a Multidimensional Computerized Adaptive Test running D-optimal item selection and an Expected A Posteriori (EAP) estimator. When all baseline items cannot drive a trait below its precision target, the engine opens an LLM-driven conversational deep-dive that turns free text into a soft Bayesian likelihood &mdash; the only feature of its kind in the category.</td>
+      </tr>
+      <tr>
+        <td><strong>B &mdash; Correlation Engine</strong></td>
+        <td>Projects every psychometric framework &mdash; legacy or never-before-seen &mdash; into one 32-dimensional universal latent space via a learned projection pair (W&#8342;, b&#8342;). A new framework comes online in two weeks through a three-stage cold-start pipeline. Matching is weighted cosine similarity; every recommendation ships with its top three contributing axes as natural-language evidence.</td>
+      </tr>
+      <tr>
+        <td><strong>C &mdash; Live Engagement</strong></td>
+        <td>Tracks physical event check-ins (QR or badge), webinar attendance, portal logins, and report-open telemetry, weighting each by significance and decaying over time. Produces a rolling per-student engagement score that reflects <em>who is worth talking to right now</em>.</td>
+      </tr>
+      <tr>
+        <td><strong>D &mdash; Command Center</strong></td>
+        <td>One unified student record combining assessment results, trait confidence, engagement score, and academic profile. Counselor queue is auto-ranked by engagement and fit and routed round-robin during peak events.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="open-decisions">
+    <p>Open Decisions &mdash; this chapter</p>
+    <ul>
+      <li><b>D-3.1</b> Confirm the four-pillar split; nothing is dropped or merged before specifications are frozen.</li>
+    </ul>
+  </div>
+</div><!-- ════════════ 4. ALGORITHM DEEP DIVE ════════════ -->
+<div class="page">
+  <span class="section-num">Chapter 4</span>
+  <h2>Algorithm &amp; Engine Deep Dive</h2>
+
+  <p class="epigraph">This chapter is the technical core of the document. Every symbol used below is defined in the glyph legend at &sect;4.0 so the client and the engineering team share one vocabulary. Where the prior version of this document was hand-waving, this version is built to be implemented.</p>
+
+  <!-- ── 4.0 Glyph Legend ── -->
+  <h3>4.0 &mdash; Glyph Legend</h3>
+
+  <p>The same set of symbols carries through the rest of the chapter. Reading this table once saves the back-and-forth.</p>
+
+  <table class="glyph-table">
+    <thead><tr><th>Glyph</th><th>Read as</th><th>What it means in this platform</th></tr></thead>
+    <tbody>
+      <tr><td>&theta;</td><td>theta</td><td>Student&rsquo;s latent trait vector in &#8477;<sup>m</sup>. One coordinate per personality/interest/value axis. m = 5&ndash;8 in production.</td></tr>
+      <tr><td><strong>a</strong><sub>i</sub></td><td>a-vector</td><td>Discrimination vector of item <em>i</em> &mdash; how strongly item <em>i</em> separates high from low on each trait.</td></tr>
+      <tr><td><em>d</em><sub>i</sub></td><td>intercept</td><td>Threshold of item <em>i</em>. Higher <em>d</em> means the item is harder to endorse.</td></tr>
+      <tr><td><strong>I</strong><sub>i</sub>(&theta;)</td><td>Fisher info</td><td>Item-information matrix (m&times;m). Quantifies how much item <em>i</em> reduces uncertainty about &theta;.</td></tr>
+      <tr><td><strong>T</strong>(&theta;)</td><td>test info</td><td>Sum of every administered item&rsquo;s Fisher matrix. The test&rsquo;s cumulative information so far.</td></tr>
+      <tr><td>SEM</td><td>std error</td><td>Standard Error of Measurement: SEM(&theta;) = &radic;diag(<strong>T</strong>(&theta;)<sup>&minus;1</sup>). Per-trait uncertainty after <em>n</em> items.</td></tr>
+      <tr><td>&epsilon;<sub>k</sub></td><td>epsilon</td><td>Trait-specific precision target. Stop when every SEM<sub>k</sub> &lt; &epsilon;<sub>k</sub>.</td></tr>
+      <tr><td><strong>U&#8407;</strong></td><td>U-vector</td><td>Student&rsquo;s profile, projected into the universal latent space &#8477;<sup>D</sup>. D = 32 in production.</td></tr>
+      <tr><td><strong>C&#8407;</strong></td><td>C-vector</td><td>Course/program requirement vector, in the same universal space.</td></tr>
+      <tr><td><strong>W</strong><sub>k</sub>, <strong>b&#8407;</strong><sub>k</sub></td><td>W, b</td><td>Learned projection that maps framework <em>F&#8342;</em>&rsquo;s native scores into the universal space.</td></tr>
+      <tr><td>&alpha;, &beta;, &gamma;</td><td>weights</td><td>Recommendation weights: psychometric fit, academic fit, budget fit.</td></tr>
+      <tr><td>&kappa;</td><td>kappa</td><td>Cohen&rsquo;s kappa &mdash; agreement between the LLM-as-judge and a human grader. Production gate &ge; 0.6.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ════════════ 4.1 ADAPTIVE ASSESSMENT ════════════ -->
+<div class="page">
+  <span class="section-num">Section 4.1</span>
+  <h2>The Adaptive Assessment Engine</h2>
+
+  <p>The platform&rsquo;s rejection of the static 170-item form is not stylistic. A fixed battery administers the same volume of items regardless of how the student is responding; a Computerized Adaptive Test administers the <em>next</em> most informative item given everything observed so far, and stops the moment the residual uncertainty about the student&rsquo;s trait vector crosses a per-trait precision target. The same arithmetic that shortens the test also generates the evidence trail the counselor later hands the parent.</p>
+
+  <h3>4.1.1 &mdash; The Multidimensional Latent Trait Model (M2PL)</h3>
+
+  <p>Every student is represented as a latent trait vector &theta;<sub>j</sub> &isin; &#8477;<sup>m</sup>, where <em>m</em> = 5&ndash;8 dimensions cover the RIASEC, MBTI-style, and Values axes simultaneously. Items are scored under Reckase&rsquo;s <strong>Multidimensional 2-Parameter Logistic</strong> model. The probability that student <em>j</em> endorses item <em>i</em> is</p>
+
+  <figure class="eq">
+    <div class="formula">
+      P( X<sub>ij</sub> = 1 &nbsp;&vert;&nbsp; &theta;<sub>j</sub> ) &nbsp;=
+      &nbsp;<span class="frac"><span class="num">1</span><span class="den">1 &nbsp;+&nbsp; exp( &minus;1.702 &middot; ( <strong>a</strong><sub>i</sub> &middot; &theta;<sub>j</sub> + <em>d</em><sub>i</sub> ) )</span></span>
+    </div>
+    <figcaption><b>Eq. 1 &mdash; M2PL response probability</b>1.702 is the logistic-to-normal-ogive scaling constant: it makes the logistic curve match the cumulative normal CDF to within 0.01 across the whole range, so the model is theoretically interchangeable with the normal-ogive form. The <em>a</em>-vector lets a single item carry signal across multiple traits simultaneously, which is what makes the multidimensional CAT shorter than the unidimensional alternative.</figcaption>
+  </figure>
+
+  <p>Here <strong>a</strong><sub>i</sub> &isin; &#8477;<sup>m</sup> is item <em>i</em>&rsquo;s discrimination vector &mdash; one slope per trait &mdash; and <em>d</em><sub>i</sub> &isin; &#8477; is its threshold. An item that strongly separates Creative from Analytic students will have a large |a<sub>i,Creative</sub>| and a near-zero a<sub>i,Analytic</sub>. The fact that one item can carry signal across multiple traits at once is what makes the adaptive loop shorter than a unidimensional CAT in the first place &mdash; a saving we will lean on when we set the session-clock cap.</p>
+
+  <h3>4.1.2 &mdash; Item Bank Calibration</h3>
+
+  <p>The M2PL parameters {<strong>a</strong><sub>i</sub>, <em>d</em><sub>i</sub>} for every bank item are not hand-set. They are estimated from data via <strong>Marginal Maximum Likelihood with the EM algorithm</strong> (Bock&ndash;Aitkin) by integrating the marginal likelihood over a population trait distribution</p>
+
+  <figure class="eq">
+    <div class="formula">
+      L( &xi; &nbsp;&vert;&nbsp; <strong>X</strong> ) &nbsp;=
+      &nbsp;&int; &prod;<sub>j</sub> &prod;<sub>i</sub>
+      P<sub>ij</sub><sup>x<sub>ij</sub></sup>
+      ( 1 &minus; P<sub>ij</sub> )<sup>1 &minus; x<sub>ij</sub></sup>
+      g( &theta; ) &nbsp;d&theta;
+    </div>
+    <figcaption><b>Eq. 2 &mdash; Marginal Maximum Likelihood (MMLE)</b>The EM algorithm alternates an E-step (expected &theta;-distribution under current item params) with an M-step (update item params to maximize expected log-likelihood) until convergence. Implementation tools: <code>mirt</code> (R), <code>flexMIRT</code>, <code>py-irt</code> (Python).</figcaption>
+  </figure>
+
+  <p>Calibration carries three prerequisites the engineering plan does not skip. Sample size: at minimum N &ge; 1,000 pilot examinees for stable per-item estimates, a threshold consistent across the Wainer&ndash;Mislevy literature and the operational practice of every active CAT program we model on. Item quality filters: point-biserial correlation &ge; 0.30; infit and outfit mean-square both in [0.7, 1.3]; no differential item functioning across gender or age. And item seeding: new items are mixed into operational administrations as unscored &ldquo;pilot&rdquo; items so their statistics accumulate without affecting live student scores &mdash; standard CAT practice that lets the bank stay alive without taking the test offline.</p>
+
+  <aside class="decision">
+    <span class="dec-marker">Decision &middot; D-4.1.2</span>
+    <strong>Item bank source.</strong> Does the client license an existing calibrated 170-item bank (e.g. Holland&rsquo;s SDS, a commercial RIASEC pool) to reuse as the M2PL baseline, or does the item bank need to be authored and calibrated from scratch?
+    <span class="rec"><b>Recommend&nbsp;&middot;</b> License if available &mdash; scratch authoring plus N=1,000 calibration adds 8&ndash;12 weeks to Phase 1.</span>
+  </aside>
+
+  <h3>4.1.3 &mdash; The Computerized Adaptive Testing Loop</h3>
+
+  <p>The engine runs a five-component loop. It selects the next item that maximally reduces uncertainty about the student&rsquo;s current &theta;, administers it, re-estimates &theta;, and repeats until a termination criterion fires. The pseudocode below is the actual build specification, not an illustration.</p>
+
+  <figure class="code">
+<figcaption>Algorithm.&nbsp; The D-optimal CAT loop</figcaption>
+<span class="com"># Multidimensional CAT &mdash; D-optimal item selection</span>
+<span class="kw">INIT</span>  &theta;&#770;&#8320;  &larr; <strong>0</strong>  &isin; &#8477;<sup>m</sup>;   <span class="com"># start at population mean</span>
+       <strong>V</strong>&#8320;     &larr; <strong>I</strong><sub>m</sub>;          <span class="com"># prior covariance = identity</span>
+       <em>n</em>      &larr; 0;   _seen &larr; &empty;
+
+<span class="kw">LOOP</span>  <span class="lab">while</span> <em>n</em> &lt; 75 <span class="lab">and not</span> stop_criterion(&theta;&#770;<sub><em>n</em></sub>, <strong>V</strong><sub><em>n</em></sub>):
+
+  <span class="com"># 1. SELECTION &mdash; D-optimality: maximize determinant of Fisher info matrix</span>
+  <em>i*</em> &larr; <span class="hl">argmax</span><sub>i &notin; _seen</sub> det( <strong>I</strong><sub>i</sub>(&theta;&#770;<sub><em>n</em></sub>) )
+       <span class="com"># constrained by content balance + randomesque exposure (see prose)</span>
+
+  <span class="com"># 2. ADMINISTER item i*, observe raw response</span>
+  <em>x</em> &larr; student_response( <em>i*</em> );   _seen &larr; _seen &cup; {<em>i*</em>}
+
+  <span class="com"># 3. UPDATE &theta; &mdash; Expected A Posteriori (see &sect;4.1.5)</span>
+  &theta;&#770;<sub><em>n</em>+1</sub> &larr; <span class="hl">EAP</span>( responses, prior = g(&theta;) )
+  <strong>V</strong><sub><em>n</em>+1</sub> &larr; ( <strong>T</strong>(&theta;&#770;<sub><em>n</em>+1</sub>) )<sup>&minus;1</sup>   <span class="com"># posterior covariance</span>
+
+  <span class="com"># 4. STOP CHECK &mdash; all traits below precision target, simultaneously</span>
+  stop_criterion &larr; ( &forall;k:  SEM<sub>k</sub>(&theta;&#770;) &lt; &epsilon;<sub>k</sub> )  <span class="lab">or</span>  ( <em>n</em> &ge; 75 )
+  <em>n</em> &larr; <em>n</em> + 1
+
+<span class="kw">RETURN</span>  &theta;&#770;<sub><em>n</em></sub>,  <strong>V</strong><sub><em>n</em></sub>     <span class="com"># final trait estimate + covariance</span>
+  </figure>
+
+  <p>Pure Fisher-maximization over-exposes a handful of high-information items and can also leave a trait under-covered &mdash; a well-documented <em>practical constraints of adaptivity</em> problem (Stocking, ETS). The platform layers two safeguards on top of the greedy argmax. <strong>Randomesque exposure control</strong> draws the next item uniformly from the five most-informative unseen items (k=5) rather than taking the single best &mdash; ordinary, cheap, and enough to flatten the exposure curve. <strong>Shadow-test content balancing</strong> (van der Linden) enforces a small integer program at each step so RIASEC, MBTI-style, and Values content stay within &plusmn;15% of target proportions. If exposure statistics later demand it, the Sympson&ndash;Hetter method is on the shelf as a Phase 3 upgrade.</p>
+
+  <aside class="decision">
+    <span class="dec-marker">Decision &middot; D-4.1.3</span>
+    <strong>Exposure-control substrate.</strong> Randomesque (k=5) is the Phase 1 default. Confirm, or upgrade to Sympson&ndash;Hetter from launch?
+    <span class="rec"><b>Recommend&nbsp;&middot;</b> Ship randomesque in Phase 1; promote to S&ndash;H only if exposure statistics demand it &mdash; it is cheaper to reason about.</span>
+  </aside>
+
+</div><!-- ════════════ 4.1.4 - 4.1.7 ════════════ -->
+<div class="page">
+  <span class="section-num">Section 4.1.4 &mdash; 4.1.7</span>
+  <h2>Fisher Information, EAP, and the Stop Rule</h2>
+
+  <h3>4.1.4 &mdash; The Fisher Information Criterion</h3>
+
+  <p>The Fisher information matrix for a single M2PL item is the outer product of its discrimination vector with itself, weighted by the response variance at the current &theta;. Items are most informative where P &asymp; 0.5 &mdash; where the student is right at the item&rsquo;s threshold &mdash; and uninformative in the tails. This is exactly the property we want: the loop spends its questions where the student is unsettled, nowhere else.</p>
+
+  <figure class="eq">
+    <div class="formula">
+      <strong>I</strong><sub>i</sub>(&theta;) &nbsp;=&nbsp;
+      <strong>a</strong><sub>i</sub> <strong>a</strong><sub>i</sub><sup>T</sup>
+      &middot; P<sub>ij</sub>(&theta;) &middot; ( 1 &minus; P<sub>ij</sub>(&theta;) )
+    </div>
+    <figcaption><b>Eq. 3 &mdash; Item Fisher Information (matrix-valued, m&times;m)</b>Highly discriminating items (large ||a||) contribute tall, narrow information peaks; weak items contribute broad, shallow ones. The matrix is additive across items, which is why test information is a clean sum and the standard error falls out of its inverse.</figcaption>
+  </figure>
+
+  <figure class="eq">
+    <div class="formula">
+      <strong>T</strong>(&theta;) &nbsp;=&nbsp; &Sigma;<sub>i &isin; administered</sub> <strong>I</strong><sub>i</sub>(&theta;)
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      SEM(&theta;) &nbsp;=&nbsp; &radic; diag( <strong>T</strong>(&theta;)<sup>&minus;1</sup> )
+    </div>
+    <figcaption><b>Eq. 4 &mdash; Test Information and Standard Error of Measurement</b>Local independence (the second IRT assumption) makes the per-item information matrices additive, so <strong>T</strong>(&theta;) is just the sum, and SEM is read off the diagonal of its inverse &mdash; one SEM per trait axis, computed in real time after every response.</figcaption>
+  </figure>
+
+  <h3>4.1.5 &mdash; The Estimator: Expected A Posteriori (EAP)</h3>
+
+  <p>We use EAP rather than raw Maximum Likelihood because Maximum Likelihood fails on degenerate response patterns &mdash; an all-correct or all-incorrect early run returns an infinite &theta;, which is unacceptable in a real-time loop. EAP sidesteps this by carrying a Gaussian prior and integrating over a discrete quadrature grid, returning a finite estimate even when the data are uninformative:</p>
+
+  <figure class="eq">
+    <div class="formula">
+      &theta;&#770;<sub>EAP</sub> &nbsp;=&nbsp;
+      <span class="frac"><span class="num">&Sigma;<sub>&theta; &isin; D</sub> &nbsp; &theta; &middot; L(<strong>X</strong> &vert; &theta;) &middot; <em>p</em>(&theta;)</span><span class="den">&Sigma;<sub>&theta; &isin; D</sub> &nbsp; L(<strong>X</strong> &vert; &theta;) &middot; <em>p</em>(&theta;)</span></span>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      <strong>V</strong><sub>post</sub> &nbsp;=&nbsp; E[ &theta;&theta;<sup>T</sup> &vert; <strong>X</strong> ] &minus; &theta;&#770;<sub>EAP</sub> &theta;&#770;<sub>EAP</sub><sup>T</sup>
+    </div>
+    <figcaption><b>Eq. 5 &mdash; EAP estimate and posterior covariance</b>The prior <em>p</em>(&theta;) is a unit Gaussian &mdash; <strong>g</strong>(&theta;) = &#119977;(0, <strong>I</strong><sub>m</sub>) &mdash; at cold start, refreshed quarterly from the rolling population distribution. <strong>D</strong> is a Gauss&ndash;Hermite quadrature grid over &#8477;<sup>m</sup>, dense enough near the origin to be effectively exact at our &epsilon; tolerances.</figcaption>
+  </figure>
+
+  <h3>4.1.6 &mdash; The Stopping Rule</h3>
+
+  <p>The loop terminates when <em>every</em> trait&rsquo;s SEM drops below its trait-specific precision target &mdash; not on average, but simultaneously. The compositional form below is what makes that possible: <em>&epsilon;</em><sub>k</sub> can be tight on the trait the recommendation will lean on most for this student (e.g. &epsilon;<sub>Creativity</sub> tighter than &epsilon;<sub>Numerical</em> for an art-track respondent) and loose on the rest.</p>
+
+  <figure class="eq">
+    <div class="formula">
+      <strong>STOP</strong> &nbsp; iff &nbsp; &forall; k &isin; {1, &hellip;, m}: &nbsp; SEM<sub>k</sub>(&theta;&#770;) &nbsp;&lt;&nbsp; &epsilon;<sub>k</sub>
+    </div>
+    <figcaption><b>Eq. 6 &mdash; Composite stop rule</b>Trait-specific &epsilon;<sub>k</sub> lets the platform probe harder on the axis the recommendation actually depends on &mdash; the same mathematics that produces explainable recommendations drives efficiency at the assessment collector.</figcaption>
+  </figure>
+
+  <p>Three safeguards sit on top of the rule. The <strong>minimum item floor</strong> of fifteen is a warm-up before any deep-dive trigger is evaluated &mdash; it prevents premature branching on noisy early estimates. The <strong>maximum item ceiling</strong> of seventy-five is a hard cap that hands off the profile to the LLM deep-dive (or locks with the best-available estimate &mdash; never with an infinite &theta;) if some SEM<sub>k</sub> refuses to close. The <strong>session-clock cap</strong> of forty-five minutes from first item to final lock, with the &theta;&#770;, posterior covariance <strong>V</strong>, and the _seen set snapshotted to <code>localStorage</code> so the student can resume later without re-taking &mdash; the cap above which a student loses focus anyway.</p>
+
+  <aside class="decision">
+    <span class="dec-marker">Decision &middot; D-4.1.6</span>
+    <strong>Session-clock cap.</strong> Forty-five minutes with resume-later, or sixty minutes without resume.
+    <span class="rec"><b>Recommend&nbsp;&middot;</b> 45 min + resume. Still comfortably below the static 60-min benchmark, and resume-later materially improves measured completion rate on mobile.</span>
+  </aside>
+
+</div>
+
+<!-- ════════════ 4.1.7 LLM DEEP-DIVE + DIAGRAM 1 ════════════ -->
+<div class="page">
+  <span class="section-num">Section 4.1.7</span>
+  <h2>The LLM Conversational Deep-Dive</h2>
+
+  <p class="epigraph">This is the layer that distinguishes the platform from a conventional MCAT &mdash; the only one I am aware of in the career-guidance category.</p>
+
+  <p>When the CAT loop exits the baseline stage with one or more traits still above their precision target, the engine does <em>not</em> simply administer more Likert items. It opens a short, conversational deep-dive with the student, generated and scored by an LLM, and folds the score back into the Bayesian posterior as a soft likelihood. Four steps, formalized below.</p>
+
+  <h4>Step 1 &mdash; Trigger</h4>
+  <p>After the baseline stage (min 15 items), the engine tests each trait for a residual ambiguity:</p>
+  <figure class="eq">
+    <div class="formula">
+      <strong>deep-dive on trait k</strong> &nbsp; iff &nbsp; <em>n</em> &ge; 15 &nbsp; and &nbsp; SEM<sub>k</sub>(&theta;&#770;<sub><em>n</em></sub>) &nbsp;&gt;&nbsp; &epsilon;<sub>k</sub>
+    </div>
+    <figcaption><b>Eq. 7 &mdash; Deep-dive trigger</b>Fires only on traits the Likert bank could not resolve &mdash; never on the ones that are already confident. This is what keeps the cost of the LLM layer bounded.</figcaption>
+  </figure>
+
+  <h4>Step 2 &mdash; Generate</h4>
+  <p>The LLM is prompted with the trait&rsquo;s semantic profile, the student&rsquo;s current &theta;&#770; and SEM, and an instruction to emit one to three open-ended items that would most disambiguate trait <em>k</em>. For a student ambiguous on <em>Risk-Appetite</em>, the LLM might ask &mdash; &ldquo;Describe a time you had to choose between a safe, guaranteed outcome and a much larger but uncertain one. What did you do, and what would you change?&rdquo; The question is item-level, but its purpose is trait-level.</p>
+
+  <h4>Step 3 &mdash; Score the free text</h4>
+  <p>The student&rsquo;s answer is graded back through the same LLM acting as a rubric judge, which returns two scalars per trait:</p>
+
+  <p><strong>z<sub>k</sub></strong> &isin; [&minus;1, +1] &mdash; a graded score on trait <em>k</em> (+0.7 means the answer evidences high Risk-Appetite). <strong>w<sub>k</sub></strong> &isin; [0, 1] &mdash; the judge&rsquo;s own confidence in <em>that</em> score, low when the answer is vague or off-topic, high when it is specific and on rubric.</p>
+
+  <h4>Step 4 &mdash; Bayesian update</h4>
+  <p>The prose score is converted into a Gaussian likelihood on &theta; and folded into the posterior. The judge&rsquo;s confidence <em>w<sub>k</sub></em> controls the likelihood&rsquo;s tightness through the variance: an answer graded confidently yields a narrow likelihood and moves &theta; sharply, while a vague answer yields a diffuse likelihood and barely moves it. This is what keeps LLM hallucinations from corrupting the profile &mdash; the math auto-weights untrustworthy judgments down.</p>
+
+  <figure class="eq">
+    <div class="formula">
+      L( s &vert; &theta; ) &nbsp;&prop;&nbsp; exp&thinsp;( &minus;
+      <span class="frac"><span class="num">( z<sub>k</sub>(s) &minus; <strong>h</strong><sub>k</sub> &middot; &theta; )<sup>2</sup></span><span class="den">2 &middot; &sigma;<sup>2</sup></span></span>
+      ) &nbsp;&nbsp;&nbsp;&nbsp; where &nbsp;&nbsp; &sigma;<sup>2</sup> &nbsp;=&nbsp;
+      <span class="frac"><span class="num">1</span><span class="den">1 + w<sub>k</sub></span></span>
+    </div>
+    <figcaption><b>Eq. 8 &mdash; Free-text likelihood, with judge-confidence shrinkage</b><strong>h</strong><sub>k</sub> is the rubric&rsquo;s mapping from &theta; to the observable z-scale (calibrated on the &kappa;-subset of Step&nbsp;5). Low <em>w</em><sub>k</sub> &rarr; large &sigma;<sup>2</sup> &rarr; diffuse likelihood &rarr; minimal posterior update. The variance acts as a self-calibrated reliability weight.</figcaption>
+  </figure>
+
+  <figure class="eq">
+    <div class="formula">
+      f( &theta; &vert; s<sub>1</sub>,&hellip;,s<sub>n</sub> ) &nbsp;&prop;&nbsp; L( s<sub>n</sub> &vert; &theta; ) &middot; f( &theta; &vert; s<sub>1</sub>,&hellip;,s<sub>n&minus;1</sub> )
+    </div>
+    <figcaption><b>Eq. 9 &mdash; Sequential Bayesian posterior update</b>f(&theta; &vert; &empty;) is the EAP posterior from the CAT baseline. Each deep-dive answer tightens it further on trait <em>k</em>; SEM<sub>k</sub> is recomputed after every answer, and the deep-dive stops when SEM<sub>k</sub> &lt; &epsilon;<sub>k</sub> or three turns elapse.</figcaption>
+  </figure>
+
+  <h4>Step 5 &mdash; Validation gate (Cohen&rsquo;s &kappa;)</h4>
+  <p>Before any LLM-judged score influences a live student profile, the judge is calibrated against human raters on a held-out subset. We compute Cohen&rsquo;s &kappa; between the LLM-judge and two or more human graders on &ge;20 double-scored free-responses per trait. The deep-dive goes to production only when &kappa; &ge; 0.6 (substantial agreement). Drift is monitored monthly; if &kappa; falls below 0.6 on any trait, the engine falls back to extra Likert items for that trait until re-calibration completes. This is the operational insurance policy.</p>
+
+  <aside class="decision">
+    <span class="dec-marker">Decision &middot; D-4.1.7</span>
+    <strong>LLM-generated item review policy.</strong> Do LLM-generated deep-dive items ship without per-item human psychometric review (auto-ship, gated only by the monthly &kappa; drift check)? Or does the client require a human psychometrician to review each batch of generated items before deployment?
+    <span class="rec"><b>Recommend&nbsp;&middot;</b> Auto-ship with &kappa; gating; review flagged items weekly. Preserves the cost &amp; latency advantage of the LLM layer while keeping a human in the loop for failure modes.</span>
+  </aside>
+
+  <!-- Diagram 1: Pipeline -->
+  <figure class="diagram">
+    <svg viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arr" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#6E6557"/></marker>
+      </defs>
+
+      <!-- Top row: Student -> Judge -> Likelihood -> Update -->
+      <text x="20" y="24" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#9E3B27" letter-spacing="2">STEP 1&ndash;4 &mdash; PIPELINE</text>
+
+      <rect x="20" y="40" width="150" height="80" fill="none" stroke="#8A8579" stroke-width="1"/>
+      <text x="95" y="64" text-anchor="middle" font-family="Playfair Display, serif" font-size="13" font-weight="600" fill="#12141A">Student Answer</text>
+      <text x="95" y="84" text-anchor="middle" font-family="Source Serif 4, serif" font-style="italic" font-size="10" fill="#4D525C">free text, trait k</text>
+      <text x="95" y="100" text-anchor="middle" font-family="Source Serif 4, serif" font-style="italic" font-size="9.5" fill="#8A8579">SEM&#8342; &gt; &epsilon;&#8342;</text>
+
+      <rect x="225" y="40" width="150" height="80" fill="none" stroke="#8A8579" stroke-width="1"/>
+      <text x="300" y="64" text-anchor="middle" font-family="Playfair Display, serif" font-size="13" font-weight="600" fill="#12141A">LLM as Judge</text>
+      <text x="300" y="84" text-anchor="middle" font-family="Source Serif 4, serif" font-style="italic" font-size="10" fill="#4D525C">rubric score: z&#8342;, w&#8342;</text>
+      <text x="300" y="100" text-anchor="middle" font-family="Source Serif 4, serif" font-style="italic" font-size="9.5" fill="#9E3B27">&kappa; &ge; 0.6 enforced</text>
+
+      <rect x="430" y="40" width="150" height="80" fill="#F5E8E0" stroke="#9E3B27" stroke-width="1"/>
+      <text x="505" y="64" text-anchor="middle" font-family="Playfair Display, serif" font-size="13" font-weight="600" fill="#12141A">Gaussian Likelihood</text>
+      <text x="505" y="84" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#4D525C">L(s &vert; &theta;) &prop; e&#8315;&Delta;&sup2;/2&sigma;&sup2;</text>
+      <text x="505" y="100" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#9E3B27">&sigma;&sup2; = 1/(1+w&#8342;)</text>
+
+      <rect x="635" y="40" width="125" height="80" fill="#12141A" stroke="#12141A"/>
+      <text x="697" y="64" text-anchor="middle" font-family="Playfair Display, serif" font-size="13" font-weight="600" fill="#F4F1EA">Bayesian</text>
+      <text x="697" y="82" text-anchor="middle" font-family="Playfair Display, serif" font-size="13" font-weight="600" fill="#F4F1EA">Update</text>
+      <text x="697" y="101" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#9E3B27">f(&theta;&vert;s) &prop; L&middot;prior</text>
+
+      <line x1="170" y1="80" x2="221" y2="80" stroke="#6E6557" stroke-width="1" marker-end="url(#arr)"/>
+      <line x1="375" y1="80" x2="426" y2="80" stroke="#6E6557" stroke-width="1" marker-end="url(#arr)"/>
+      <line x1="580" y1="80" x2="631" y2="80" stroke="#6E6557" stroke-width="1" marker-end="url(#arr)"/>
+
+      <!-- Bottom: outcome -->
+      <rect x="430" y="200" width="320" height="80" fill="none" stroke="#12141A" stroke-width="1"/>
+      <text x="590" y="226" text-anchor="middle" font-family="Playfair Display, serif" font-size="14" font-weight="600" fill="#12141A">Updated Posterior</text>
+      <text x="590" y="246" text-anchor="middle" font-family="Source Serif 4, serif" font-style="italic" font-size="11" fill="#4D525C">&theta;&#770; sharpened on trait k</text>
+      <text x="590" y="262" text-anchor="middle" font-family="Source Serif 4, serif" font-style="italic" font-size="10" fill="#8A8579">SEM&#8342; recomputed &rarr; re-check stop</text>
+
+      <path d="M697,120 L697,160 L590,160 L590,196" fill="none" stroke="#6E6557" stroke-width="1" marker-end="url(#arr)"/>
+
+      <!-- Step 5 sidebar: calibration -->
+      <rect x="20" y="200" width="370" height="80" fill="none" stroke="#D4CEC2" stroke-width="1" stroke-dasharray="2 3"/>
+      <text x="205" y="224" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" font-weight="700" letter-spacing="2" fill="#9E3B27">STEP 5 &mdash; CALIBRATION &amp; DRIFT</text>
+      <text x="205" y="244" text-anchor="middle" font-family="Source Serif 4, serif" font-style="italic" font-size="11" fill="#4D525C">20+ human-graded responses per trait &middot; monthly &kappa; check</text>
+      <text x="205" y="262" text-anchor="middle" font-family="Source Serif 4, serif" font-style="italic" font-size="10" fill="#8A8579">if &kappa; &lt; 0.6 on any trait &rarr; fall back to Likert</text>
+
+      <text x="20" y="304" font-family="Source Serif 4, serif" font-style="italic" font-size="10" fill="#8A8579">Figure&nbsp;1.&nbsp;The LLM deep-dive pipeline &mdash; free text &rarr; rubric judge (z,&thinsp;w) &rarr; Gaussian likelihood &rarr; Bayesian update.</text>
+    </svg>
+  </figure>
+
+  <aside class="decision">
+    <span class="dec-marker">Decision &middot; D-4.1.7.b</span>
+    <strong>LLM vendor and model class.</strong> Open-ended free-text judgment suggests a frontier-class model (GPT-4-class, Claude-Opus-class). Confirm vendor preference &mdash; or accept MVP Daddy Labs&rsquo; vendor choice with quarterly benchmark rotation.
+    <span class="rec"><b>Recommend&nbsp;&middot;</b> Provider-agnostic abstraction with quarterly benchmark rotation; locks us out of vendor lock and keeps &kappa; as the only ground truth.</span>
+  </aside>
+</div><!-- ════════════ WORKED EXAMPLE + CAT LOOP DIAGRAM ════════════ -->
+<div class="page">
+
+  <h3>Worked Example &mdash; One CAT Step</h3>
+
+  <p>To make the loop concrete: a student currently estimated at &theta; = (0.2, &minus;0.4) is administered an item with discrimination <strong>a</strong> = (1.1, 0.3) and intercept <em>d</em> = 0.5. Walking through the arithmetic:</p>
+
+  <figure class="case">
+    <figcaption>Case study &middot; a single item, a two-trait space</figcaption>
+
+    <div class="case-calc">
+<span class="hl">logit</span>     = 1.702 &middot; ( <strong>a</strong>&middot;&theta; + d )
+           = 1.702 &middot; ( 1.1&middot;0.2 + 0.3&middot;(&minus;0.4) + 0.5 )
+           = 1.702 &middot; ( 0.22 &minus; 0.12 + 0.5 )
+           = 1.702 &middot; 0.6
+           = <span class="hl">1.021</span>
+
+<span class="hl">P(endorse)</span> = 1 / ( 1 + e&#8315;&sup1;&middot;&#8304;&sup2;&sup1; )
+           = 1 / 1.360
+           = <span class="hl">0.735</span>            &larr; moderately easy for this student
+
+<span class="hl">Fisher info matrix</span>   <strong>I</strong><sub>i</sub>(&theta;) = <strong>a</strong><strong>a</strong><sup>T</sup> &middot; P&middot;(1&minus;P)
+           <strong>a</strong><strong>a</strong><sup>T</sup> = [ [ 1.21, 0.33 ], [ 0.33, 0.09 ] ]
+           P&middot;(1&minus;P) = 0.735 &middot; 0.265 = 0.1948
+           <strong>I</strong><sub>i</sub>(&theta;) = [ [ <span class="hl">0.236</span>, 0.064 ], [ 0.064, <span class="hl">0.018</span> ] ]
+
+<span class="hl">cumulative</span> &mdash; after n=20 items, test info &asymp;
+           <strong>T</strong>(&theta;&#770;) = [ [ 12.4, 1.1 ], [ 1.1, 9.8 ] ]
+           <strong>T</strong>&#8315;&sup1;     = [ [ 0.0813, &minus;0.0091 ], [ &minus;0.0091, 0.1028 ] ]
+           SEM     = &radic;diag(<strong>T</strong>&#8315;&sup1;) = ( <span class="hl">0.285, 0.321</span> )
+
+<span class="hl">stop check</span>  &mdash; against &epsilon; = (0.30, 0.30):
+           trait 1:  0.285 &lt; 0.30  &check;       trait 2:  0.321 &gt; 0.30  &cross;
+           &rarr; do <span class="hl">not</span> stop &mdash; trait 2 still ambiguous.
+           &rarr; next item selected to maximize info on trait 2.
+           &rarr; if trait 2 still open at n&ge;75, &sect;4.1.7 LLM deep-dive opens on it.
+    </div>
+    <p class="case-note">The numbers are illustrative for one micro-step &mdash; in production the same arithmetic runs on every item, every student, in real time, inside the Assessment Orchestrator.</p>
+  </figure>
+
+  <!-- Diagram: the CAT loop with LLM off-ramp -->
+  <figure class="diagram">
+    <svg viewBox="0 0 760 540" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="ar1" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#6E6557"/></marker>
+        <marker id="ar2" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#9E3B27"/></marker>
+      </defs>
+
+      <text x="20" y="22" font-family="Inter, sans-serif" font-size="9" font-weight="700" letter-spacing="2" fill="#9E3B27">CALIBRATED BANK &rarr; CAT LOOP &rarr; OUTCOME</text>
+
+      <!-- 1 calibration -->
+      <rect x="20" y="35" width="180" height="70" fill="none" stroke="#8A8579"/>
+      <text x="110" y="59" text-anchor="middle" font-family="Playfair Display, serif" font-size="12" font-weight="600" fill="#12141A">1 &middot; Item Bank</text>
+      <text x="110" y="76" text-anchor="middle" font-family="Source Serif 4, serif" font-style="italic" font-size="10" fill="#4D525C">50&ndash;70 items, M2PL</text>
+      <text x="110" y="92" text-anchor="middle" font-family="Source Serif 4, serif" font-style="italic" font-size="9.5" fill="#8A8579">N&ge;1000, MMLE/EM</text>
+
+      <!-- 2 init -->
+      <rect x="265" y="35" width="190" height="70" fill="none" stroke="#8A8579"/>
+      <text x="360" y="59" text-anchor="middle" font-family="Playfair Display, serif" font-size="12" font-weight="600" fill="#12141A">2 &middot; Initialize</text>
+      <text x="360" y="76" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#4D525C">&theta;&#770;&#8320; = 0, V&#8320; = I</text>
+      <text x="360" y="92" text-anchor="middle" font-family="Source Serif 4, serif" font-style="italic" font-size="9.5" fill="#8A8579">prior &#119977;(0, I)</text>
+
+      <!-- 3 select -->
+      <rect x="520" y="35" width="220" height="70" fill="#F5E8E0" stroke="#9E3B27"/>
+      <text x="630" y="59" text-anchor="middle" font-family="Playfair Display, serif" font-size="12" font-weight="600" fill="#12141A">3 &middot; Select (D-optimal)</text>
+      <text x="630" y="76" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#4D525C"><em>i*</em> = argmax det(I<sub>i</sub>(&theta;))</text>
+      <text x="630" y="92" text-anchor="middle" font-family="Source Serif 4, serif" font-style="italic" font-size="9.5" fill="#9E3B27">+ content balance, exposure</text>
+
+      <!-- 4 administer -->
+      <rect x="520" y="135" width="220" height="55" fill="none" stroke="#8A8579"/>
+      <text x="630" y="158" text-anchor="middle" font-family="Playfair Display, serif" font-size="12" font-weight="600" fill="#12141A">4 &middot; Administer</text>
+      <text x="630" y="176" text-anchor="middle" font-family="Source Serif 4, serif" font-style="italic" font-size="10" fill="#4D525C">observe response x</text>
+
+      <!-- 5 EAP update -->
+      <rect x="520" y="225" width="220" height="70" fill="none" stroke="#8A8579"/>
+      <text x="630" y="249" text-anchor="middle" font-family="Playfair Display, serif" font-size="12" font-weight="600" fill="#12141A">5 &middot; EAP Update</text>
+      <text x="630" y="266" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#4D525C">&theta;&#770; &larr; EAP(X, prior)</text>
+      <text x="630" y="282" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#4D525C">V &larr; T(&theta;)&#8315;&sup1;</text>
+
+      <!-- 6 stop check (diamond) -->
+      <polygon points="360,225 470,275 360,325 250,275" fill="none" stroke="#9E3B27"/>
+      <text x="360" y="271" text-anchor="middle" font-family="Playfair Display, serif" font-size="12" font-weight="600" fill="#12141A">6 &middot; Stop Check</text>
+      <text x="360" y="291" text-anchor="middle" font-family="Source Serif 4, serif" font-style="italic" font-size="10" fill="#4D525C">&forall;k  SEM&lt;&epsilon;<sub>k</sub>?</text>
+
+      <!-- 7a lock -->
+      <rect x="20" y="240" width="200" height="80" fill="#12141A" stroke="#12141A"/>
+      <text x="120" y="266" text-anchor="middle" font-family="Playfair Display, serif" font-size="13" font-weight="600" fill="#F4F1EA">7a &middot; Lock Profile</text>
+      <text x="120" y="288" text-anchor="middle" font-family="Source Serif 4, serif" font-style="italic" font-size="11" fill="#9E3B27">high-confidence &theta;&#770;</text>
+
+      <!-- 7b LLM deep-dive -->
+      <rect x="265" y="385" width="220" height="80" fill="none" stroke="#9E3B27" stroke-dasharray="4 3"/>
+      <text x="375" y="410" text-anchor="middle" font-family="Playfair Display, serif" font-size="13" font-weight="600" fill="#12141A">7b &middot; LLM Deep-Dive</text>
+      <text x="375" y="428" text-anchor="middle" font-family="Source Serif 4, serif" font-style="italic" font-size="10" fill="#4D525C">only for traits with</text>
+      <text x="375" y="445" text-anchor="middle" font-family="Source Serif 4, serif" font-style="italic" font-size="10" fill="#4D525C">SEM<sub>k</sub> &gt; &epsilon;<sub>k</sub> after baseline</text>
+
+      <!-- Safeguards -->
+      <rect x="20" y="385" width="220" height="80" fill="none" stroke="#D4CEC2" stroke-dasharray="2 3"/>
+      <text x="130" y="408" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" font-weight="700" letter-spacing="2" fill="#9E3B27">SAFEGUARDS</text>
+      <text x="130" y="426" text-anchor="middle" font-family="Source Serif 4, serif" font-style="italic" font-size="10" fill="#4D525C">min 15 / max 75 items,</text>
+      <text x="130" y="440" text-anchor="middle" font-family="Source Serif 4, serif" font-style="italic" font-size="10" fill="#4D525C">45-min clock + resume,</text>
+      <text x="130" y="454" text-anchor="middle" font-family="Source Serif 4, serif" font-style="italic" font-size="10" fill="#4D525C">randomesque + shadow</text>
+
+      <!-- arrows -->
+      <line x1="200" y1="70" x2="261" y2="70" stroke="#6E6557" marker-end="url(#ar1)"/>
+      <line x1="455" y1="70" x2="516" y2="70" stroke="#6E6557" marker-end="url(#ar1)"/>
+      <line x1="630" y1="105" x2="630" y2="131" stroke="#6E6557" marker-end="url(#ar1)"/>
+      <line x1="630" y1="190" x2="630" y2="221" stroke="#6E6557" marker-end="url(#ar1)"/>
+      <line x1="520" y1="260" x2="480" y2="275" stroke="#6E6557" marker-end="url(#ar1)"/>
+
+      <line x1="270" y1="290" x2="220" y2="266" stroke="#6E6557" marker-end="url(#ar1)"/>
+      <text x="232" y="282" font-family="Source Serif 4, serif" font-style="italic" font-size="10" fill="#4D525C">yes &mdash; all</text>
+
+      <line x1="320" y1="325" x2="300" y2="381" stroke="#9E3B27" marker-end="url(#ar2)"/>
+      <text x="293" y="364" font-family="Source Serif 4, serif" font-style="italic" font-size="10" fill="#9E3B27">no</text>
+
+      <path d="M485,425 Q520,425 520,395 L520,320 L580,296" fill="none" stroke="#9E3B27" stroke-dasharray="3 3" marker-end="url(#ar2)"/>
+      <text x="530" y="376" font-family="Source Serif 4, serif" font-style="italic" font-size="9" fill="#9E3B27">re-update</text>
+
+      <path d="M470,275 Q515,200 600,110" fill="none" stroke="#9E3B27" stroke-dasharray="3 3" marker-end="url(#ar2)"/>
+
+      <text x="20" y="528" font-family="Source Serif 4, serif" font-style="italic" font-size="10" fill="#8A8579">Figure 2. The Multidimensional CAT Loop with LLM deep-dive off-ramp (see &sect;4.1.5, &sect;4.1.7).</text>
+    </svg>
+  </figure>
+
+</div><!-- ════════════ 4.2 CORRELATION ENGINE ════════════ -->
+<div class="page">
+  <span class="section-num">Section 4.2</span>
+  <h2>The Correlation &amp; Recommendation Engine</h2>
+
+  <p class="epigraph">The match is only as honest as the space it is computed in. So we compute every match in one shared space, calibrated for humanity as well as for accuracy.</p>
+
+  <p>The engine&rsquo;s job is to take a student&rsquo;s refined &theta; and the universe of programs and destinations and return ranked, explainable recommendations. The architectural choice that makes everything downstream tractable is this: instead of hardcoding logic for RIASEC or MBTI, <strong>every psychometric framework projects into one shared universal latent space</strong>. That guarantees the engine can imbibe a brand-new framework &mdash; say, &ldquo;21st-century Digital Competencies&rdquo; &mdash; without rewriting any matching code. We define the space once and let the projections learn themselves.</p>
+
+  <h3>4.2.1 &mdash; The Universal Latent Space</h3>
+
+  <p>Each framework <em>F&#8342;</em> lives natively in &#8477;<sup>d&#8342;</sup> &mdash; RIASEC is d=6, MBTI-style axes d=4, Big Five d=5, a new client framework d=whatever. The engine learns a projection pair <strong>(W&#8342;, b&#8407;&#8342;)</strong>, with <strong>W&#8342;</strong> &isin; &#8477;<sup>D&times;d&#8342;</sup> and <strong>b&#8407;&#8342;</strong> &isin; &#8477;<sup>D</sup>, that maps every framework&rsquo;s native score vector into one <strong>D-dimensional</strong> universal space. With <strong>D = 32</strong> (chosen by latent-dim sweep on held-out data), the projection is simply</p>
+
+  <figure class="eq">
+    <div class="formula">
+      <strong>U</strong><sub>univ</sub> &nbsp;=&nbsp; <strong>W&#8342;</strong> &middot; <strong>U</strong><sub>F&#8342;</sub> &nbsp;+&nbsp; <strong>b&#8407;&#8342;</strong>
+    </div>
+    <figcaption><b>Eq. 10 &mdash; Framework-to-universal projection</b>The thirty-two axes are <em>named and semantically interpretable</em>, not opaque embeddings &mdash; Collaborative Creativity, Independent Studio Practice, Numerical Confidence, Aesthetic Curiosity, Lead-Orientation, Risk-Appetite, Autonomy, Intensity, and so on. Interpretability is enforced by anchoring: 200 cross-rubric anchor profile pairs are rated by human experts at platform launch, which pins every projection to a basis whose axes are people-meaningful, not just machine-meaningful. Without that step the explanation layer of &sect;4.2.4 cannot exist.</figcaption>
+  </figure>
+
+  <!-- Diagram 3: Universal Latent Space -->
+  <figure class="diagram">
+    <svg viewBox="0 0 780 380" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="c2-1" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#9E3B27"/></marker>
+        <marker id="c2-2" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#6E6557"/></marker>
+      </defs>
+
+      <!-- Frameworks -->
+      <text x="15" y="22" font-family="Inter, sans-serif" font-size="9" font-weight="700" letter-spacing="2" fill="#9E3B27">FRAMEWORKS</text>
+      <text x="200" y="22" font-family="Inter, sans-serif" font-size="9" font-weight="700" letter-spacing="2" fill="#9E3B27">PROJECTIONS</text>
+      <text x="345" y="22" font-family="Inter, sans-serif" font-size="9" font-weight="700" letter-spacing="2" fill="#9E3B27">UNIVERSAL SPACE</text>
+      <text x="555" y="22" font-family="Inter, sans-serif" font-size="9" font-weight="700" letter-spacing="2" fill="#9E3B27">OUTPUT</text>
+
+      <rect x="15" y="35" width="170" height="58" fill="none" stroke="#D4CEC2"/>
+      <text x="100" y="58" text-anchor="middle" font-family="Playfair Display, serif" font-size="12" font-weight="600" fill="#12141A">RIASEC &middot; d=6</text>
+      <text x="100" y="76" text-anchor="middle" font-family="Source Serif 4, serif" font-style="italic" font-size="10" fill="#8A8579">legacy &mdash; calibrated</text>
+
+      <rect x="15" y="108" width="170" height="58" fill="none" stroke="#D4CEC2"/>
+      <text x="100" y="131" text-anchor="middle" font-family="Playfair Display, serif" font-size="12" font-weight="600" fill="#12141A">MBTI axes &middot; d=4</text>
+      <text x="100" y="149" text-anchor="middle" font-family="Source Serif 4, serif" font-style="italic" font-size="10" fill="#8A8579">legacy &mdash; calibrated</text>
+
+      <rect x="15" y="181" width="170" height="58" fill="none" stroke="#9E3B27" stroke-dasharray="3 3"/>
+      <text x="100" y="204" text-anchor="middle" font-family="Playfair Display, serif" font-size="12" font-weight="600" fill="#12141A">&mdash; Digital Comp. d=4</text>
+      <text x="100" y="222" text-anchor="middle" font-family="Source Serif 4, serif" font-style="italic" font-size="10" fill="#9E3B27">brand-new &middash; imbibe flow</text>
+
+      <rect x="15" y="252" width="170" height="50" fill="none" stroke="#D4CEC2" stroke-dasharray="2 3"/>
+      <text x="100" y="275" text-anchor="middle" font-family="Playfair Display, serif" font-size="11" font-weight="600" fill="#12141A">Paired Pilot Data</text>
+      <text x="100" y="291" text-anchor="middle" font-family="Source Serif 4, serif" font-style="italic" font-size="9.5" fill="#8A8579">N&ge;50 dual-assessed</text>
+
+      <!-- Projections column -->
+      <rect x="207" y="36" width="74" height="58" fill="#F5E8E0" stroke="#9E3B27"/>
+      <text x="244" y="71" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" fill="#7A2D1F">W&#8321;</text>
+
+      <rect x="207" y="109" width="74" height="58" fill="#F5E8E0" stroke="#9E3B27"/>
+      <text x="244" y="144" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" fill="#7A2D1F">W&#8322;</text>
+
+      <rect x="207" y="182" width="74" height="58" fill="#F5E8E0" stroke="#9E3B27"/>
+      <text x="244" y="217" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" fill="#7A2D1F">W&#8323;</text>
+
+      <rect x="207" y="253" width="168" height="64" fill="none" stroke="#9E3B27" stroke-dasharray="3 3"/>
+      <text x="291" y="276" text-anchor="middle" font-family="Playfair Display, serif" font-size="11" font-weight="600" fill="#12141A">W-learning &mdash; 3 stages</text>
+      <text x="291" y="294" text-anchor="middle" font-family="Source Serif 4, serif" font-style="italic" font-size="9.5" fill="#4D525C">warm &rarr; ridge (N&ge;50) &rarr; InfoNCE (N&ge;500)</text>
+      <text x="291" y="311" text-anchor="middle" font-family="Source Serif 4, serif" font-style="italic" font-size="9.5" fill="#9E3B27">ship when held-out R&sup2; &ge; 0.4</text>
+
+      <!-- Universal space -->
+      <rect x="335" y="78" width="180" height="172" fill="#12141A" stroke="#12141A"/>
+      <text x="425" y="108" text-anchor="middle" font-family="Playfair Display, serif" font-size="13" font-weight="600" fill="#9E3B27">Universal Latent</text>
+      <text x="425" y="126" text-anchor="middle" font-family="Playfair Display, serif" font-size="13" font-weight="600" fill="#9E3B27">Space</text>
+      <line x1="365" y1="138" x2="485" y2="138" stroke="#9E3B27" stroke-width="0.5" opacity="0.5"/>
+      <text x="425" y="160" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#9E3B27">&#8477;<sup>D=32</sup></text>
+      <text x="425" y="180" text-anchor="middle" font-family="Source Serif 4, serif" font-style="italic" font-size="10" fill="#F5E8E0">named, human-</text>
+      <text x="425" y="196" text-anchor="middle" font-family="Source Serif 4, serif" font-style="italic" font-size="10" fill="#F5E8E0">interpretable axes</text>
+      <text x="425" y="220" text-anchor="middle" font-family="Source Serif 4, serif" font-style="italic" font-size="9" fill="#A8A39A">200 anchor pairs</text>
+      <text x="425" y="234" text-anchor="middle" font-family="Source Serif 4, serif" font-style="italic" font-size="9" fill="#A8A39A">set semantic basis</text>
+
+      <!-- Output: Course DB -->
+      <rect x="565" y="35" width="195" height="74" fill="none" stroke="#D4CEC2"/>
+      <text x="662" y="58" text-anchor="middle" font-family="Playfair Display, serif" font-size="12" font-weight="600" fill="#12141A">Course / Program DB</text>
+      <text x="662" y="78" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#4D525C">pre-projected C&#8407; &isin; &#8477;<sup>D</sup></text>
+      <text x="662" y="95" text-anchor="middle" font-family="Source Serif 4, serif" font-style="italic" font-size="9.5" fill="#8A8579">(requirement vectors)</text>
+
+      <!-- Output: Recs -->
+      <rect x="565" y="195" width="195" height="100" fill="#12141A" stroke="#12141A"/>
+      <text x="662" y="220" text-anchor="middle" font-family="Playfair Display, serif" font-size="13" font-weight="600" fill="#F4F1EA">Ranked, Explainable</text>
+      <text x="662" y="238" text-anchor="middle" font-family="Playfair Display, serif" font-size="13" font-weight="600" fill="#9E3B27">Recommendations</text>
+      <text x="662" y="260" text-anchor="middle" font-family="Source Serif 4, serif" font-style="italic" font-size="10" fill="#A8A39A">+ why &middot; top-3 dims</text>
+      <text x="662" y="278" text-anchor="middle" font-family="Source Serif 4, serif" font-style="italic" font-size="9.5" fill="#A8A39A">via per-dim attribution</text>
+
+      <!-- Arrows framework -> W -->
+      <line x1="185" y1="64" x2="205" y2="64" stroke="#6E6557" marker-end="url(#c2-2)"/>
+      <line x1="185" y1="137" x2="205" y2="137" stroke="#6E6557" marker-end="url(#c2-2)"/>
+      <line x1="185" y1="210" x2="205" y2="210" stroke="#9E3B27" marker-end="url(#c2-1)"/>
+      <line x1="185" y1="277" x2="205" y2="285" stroke="#9E3B27" marker-end="url(#c2-1)"/>
+
+      <!-- W -> universal -->
+      <line x1="281" y1="64" x2="333" y2="130" stroke="#9E3B27" marker-end="url(#c2-1)"/>
+      <line x1="281" y1="137" x2="333" y2="170" stroke="#9E3B27" marker-end="url(#c2-1)"/>
+      <line x1="281" y1="210" x2="333" y2="210" stroke="#9E3B27" marker-end="url(#c2-1)"/>
+      <line x1="375" y1="285" x2="425" y2="252" stroke="#9E3B27" stroke-dasharray="3 3" marker-end="url(#c2-1)"/>
+
+      <!-- Universal <-> DB -->
+      <line x1="515" y1="120" x2="561" y2="72" stroke="#6E6557" stroke-dasharray="3 3"/>
+      <line x1="561" y1="90" x2="515" y2="200" stroke="#6E6557" stroke-dasharray="3 3"/>
+      <text x="545" y="158" text-anchor="middle" font-family="Source Serif 4, serif" font-style="italic" font-size="10" fill="#4D525C">cosine</text>
+
+      <line x1="515" y1="240" x2="561" y2="245" stroke="#9E3B27" marker-end="url(#c2-1)"/>
+
+      <text x="15" y="368" font-family="Source Serif 4, serif" font-style="italic" font-size="10" fill="#8A8579">Figure 3. The Universal Latent Space with three-stage projection learning &mdash; the imbibe-mechanism.</text>
+    </svg>
+  </figure>
+
+  <h3>4.2.2 &mdash; The Imbibe Mechanism: Three-Stage Projection Learning</h3>
+
+  <p>When a brand-new framework arrives, its projection <strong>(W&#8342;, b&#8407;&#8342;)</strong> is learned through a three-stage pipeline that escalates from zero-data heuristics to full contrastive refinement as pilot data accrues. The escalation is what makes the cold-onboarding SLA &mdash; two weeks &mdash; possible: a new framework is useful the moment Stage 2 ships, and Stage 3 sharpens it later in the background.</p>
+
+  <h4>Stage 1 &mdash; Warm start (zero paired data)</h4>
+  <p>The LLM is prompted with the new framework&rsquo;s published trait descriptions and asked to express each universal axis as a soft linear combination of the new framework&rsquo;s native traits. This produces <strong>W&#8342;,&#8202;<sub>init</sub></strong> &mdash; a usable projection from day one, before any student has been doubly-assessed. For &ldquo;Digital Competencies,&rdquo; the LLM emits something of the shape:</p>
+
+  <figure class="eq">
+    <div class="formula" style="font-size: 12.5px; text-align: left;">
+      Collaborative&nbsp;Creativity &nbsp;=&nbsp; 0.60&middot;digital_creativity &nbsp;+&nbsp; 0.10&middot;data_literacy &nbsp;+&nbsp; 0.70&middot;online_collab &nbsp;+&nbsp; 0.05&middot;ethics<br>
+      Numerical&nbsp;Confidence &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp; 0.05&middot;digital_creativity &nbsp;+&nbsp; 0.90&middot;data_literacy &nbsp;+&nbsp; 0.00&middot;online_collab &nbsp;+&nbsp; 0.10&middot;ethics<br>
+      Aesthetic&nbsp;Curiosity &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp; 0.40&middot;digital_creativity &nbsp;+&nbsp; 0.20&middot;data_literacy &nbsp;+&nbsp; 0.00&middot;online_collab &nbsp;+&nbsp; 0.10&middot;ethics<br>
+      &vellip; &nbsp;(32 rows total)
+    </div>
+    <figcaption><b>Eq. 11 &mdash; Warm-start projection (LLM-elicited)</b>Rows are universal axes; columns are the new framework&rsquo;s native traits. Coefficients are LLM priors, not data &mdash; useful from day one but not trustworthy until Stage 2 refines them.</figcaption>
+  </figure>
+
+  <h4>Stage 2 &mdash; Few-shot ridge calibration (N &ge; 50 paired students)</h4>
+  <p>Once 50+ students have taken both the new framework and the legacy battery (so we have paired <strong>U<sub>F&#8342;</sub></strong> and <strong>U<sub>univ</sub></strong> vectors), the projection is fit by ridge regression with leave-one-out cross-validation to pick &lambda;. Closed-form solve &mdash; trivial to compute the moment N crosses fifty:</p>
+
+  <figure class="eq">
+    <div class="formula">
+      min<sub><strong>W</strong>,&thinsp;<strong>b</strong></sub> &nbsp; &Sigma;<sub>n</sub> &Vert; <strong>W</strong> &middot; <strong>U</strong><sub>F<sub>new</sub></sub><sup>(n)</sup> + <strong>b</strong> &minus; <strong>U</strong><sub>univ</sub><sup>(n)</sup> &Vert;<sup>2</sup> &nbsp;+&nbsp; &lambda; &middot; &Vert;<strong>W</strong>&Vert;<sub>F</sub><sup>2</sup>
+    </div>
+    <figcaption><b>Eq. 12 &mdash; Stage 2 ridge objective</b>Ship the day held-out R&sup2; &ge; 0.40. The ridge &lambda; keeps small-sample projections from overfitting; LOO-CV picks it automatically.</figcaption>
+  </figure>
+
+  <h4>Stage 3 &mdash; Contrastive refinement (N &ge; 500)</h4>
+  <p>Once the pilot scales, an InfoNCE objective sharpens projections so matched pairs cosine-sim higher than mismatched. This is the stage that starts to capture non-linear structure the ridge solve is blind to &mdash; we promote automatically when N crosses five hundred, in the background, with no client action:</p>
+
+  <figure class="eq">
+    <div class="formula">
+      L &nbsp;=&nbsp; &minus; log
+      <span class="frac"><span class="num">exp&thinsp;( <strong>W</strong><strong>U</strong><sub>1</sub> &middot; <strong>W</strong><strong>U</strong><sub>2</sub> / &tau; )</span><span class="den">&Sigma;<sub>neg</sub> exp&thinsp;( <strong>W</strong><strong>U</strong><sub>1</sub> &middot; <strong>W</strong><strong>U</strong><sub>neg</sub> / &tau; )</span></span>
+    </div>
+    <figcaption><b>Eq. 13 &mdash; Stage 3 contrastive (InfoNCE) objective</b>&tau; is the softmax temperature; negatives are other students in the batch. The ridge solve seeds <strong>W</strong>; gradient descent then sharpens it.</figcaption>
+  </figure>
+
+  <aside class="decision">
+    <span class="dec-marker">Decision &middot; D-4.2.2</span>
+    <strong>New-framework onboarding SLA.</strong> With Stages 1&ndash;2 only, a new framework goes live in two weeks. Stage 3 contrastive refinement is automatic once N &ge; 500. Does the client want the two-week cold-onboarding SLA committed in the SOW, or treated as best-effort?
+    <span class="rec"><b>Recommend&nbsp;&middot;</b> Commit in SOW &mdash; the ridge solve is cheap and reliable, and the SLA closes a real client question.</span>
+  </aside>
+
+  <h3>4.2.3 &mdash; Matching Math</h3>
+  <p>Recommendations are ranked by a weighted cosine similarity between the student&rsquo;s universal vector and each course&rsquo;s pre-projected requirement vector, blended with academic and budget fit. Cold-start priors &mdash; &alpha;=0.60 psychometric, &beta;=0.30 academic, &gamma;=0.10 budget &mdash; carry the engine for the first one hundred enrollments, after which the weights themselves are retuned by gradient descent on actual enrollment outcomes:</p>
+
+  <figure class="eq">
+    <div class="formula">
+      Score &nbsp;=&nbsp; &alpha; &middot;
+      <span class="frac"><span class="num"><strong>U&#8407;</strong> &middot; <strong>C&#8407;</strong></span><span class="den">&Vert;<strong>U&#8407;</strong>&Vert; &middot; &Vert;<strong>C&#8407;</strong>&Vert;</span></span>
+      &nbsp;+&nbsp; &beta; &middot; AcademicFit &nbsp;+&nbsp; &gamma; &middot; BudgetFit
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      L(&alpha;,&beta;,&gamma;) &nbsp;=&nbsp; &minus; log&thinsp;P&thinsp;( enrolled &vert; Score )
+    </div>
+    <figcaption><b>Eq. 14 &mdash; Recommendation score with outcome-driven retuning</b>Cold-start priors stay in force until N&#8342;&#8347;&#8339;&#8343;&#8339;&#8339; &ge; 100 (formal sample threshold). After that, gradient descent on logistic loss resharpens the weights with every enrollment outcome the client feeds back.</figcaption>
+  </figure>
+
+  <aside class="decision">
+    <span class="dec-marker">Decision &middot; D-4.2.3</span>
+    <strong>Outcome data feed.</strong> Does the client commit to exporting anonymized enrollment outcomes on a regular cadence so weights can be retuned? Or is outcome data captured only in-production (Phase 3)?
+    <span class="rec"><b>Recommend&nbsp;&middot;</b> Commit to monthly export from Phase 2 &mdash; without the feed, weights stay at priors indefinitely and the engine stops improving.</span>
+  </aside>
+
+</div>
+
+<!-- ════════════ 4.2.4 EXPLAINABILITY + WORKED EXAMPLE ════════════ -->
+<div class="page">
+
+  <h3>4.2.4 &mdash; Explainability: Per-Axis Attribution</h3>
+  <p>Every recommendation ships with its <em>why</em>. The cosine similarity is decomposed into per-axis contributions &mdash; a cheap, exact Shapley-style attribution that surfaces the top three contributing axes for each rec. The final output to the counselor is a ranked list with a one-line natural-language evidence trail attached; the final output to the student is a quieter, positive-only version of the same.</p>
+
+  <figure class="eq">
+    <div class="formula">
+      contribution<sub>d</sub> &nbsp;=&nbsp;
+      <span class="frac"><span class="num">U<sub>d</sub> &middot; C<sub>d</sub></span><span class="den">&Vert;<strong>U&#8407;</strong>&Vert; &middot; &Vert;<strong>C&#8407;</strong>&Vert;</span></span>
+    </div>
+    <figcaption><b>Eq. 15 &mdash; Per-axis attribution</b>The sum over axes equals cos(<strong>U&#8407;</strong>, <strong>C&#8407;</strong>) exactly, so the top three positive contributors are a faithful decomposition of the score &mdash; not a separate model&rsquo;s explanation.</figcaption>
+  </figure>
+
+  <div class="pullquote">
+    &ldquo;Politecnico di Milano MDes is your #1 match because you scored +1.4&sigma; on Collaborative Creativity &mdash; which this program weights 1.8&times; &mdash; and +0.9&sigma; on Aesthetic Curiosity.&rdquo;
+    <cite>Sample student-facing explanation, verbatim</cite>
+  </div>
+
+  <h3>Worked Example &mdash; One Recommendation and Its Explanation</h3>
+  <p>To make the matching concrete: a student&rsquo;s universal vector <strong>U&#8407;</strong> and the Politecnico di Milano MDes requirement vector <strong>C&#8407;</strong>, restricted to the five most-contributing axes.</p>
+
+  <figure class="case">
+    <figcaption>Case study &middot; cosine match &amp; explanation</figcaption>
+
+    <div class="case-calc">
+<span class="hl">Vectors &mdash; top 5 of 32 axes</span>
+  Axis                       U&#8407;     C&#8407;
+  Collaborative Creativity   +1.4     +1.8
+  Independent Studio          +0.2     +1.2
+  Numerical Confidence        +0.1     &minus;0.4
+  Aesthetic Curiosity         +0.9     +1.0
+  Lead-Orientation            0.0     +0.5
+
+<span class="hl">Cosine similarity</span>
+  U&middot;C    = 1.4&middot;1.8 + 0.2&middot;1.2 + 0.1&middot;(&minus;0.4) + 0.9&middot;1.0 + 0&middot;0.5
+           = 2.52 + 0.24 &minus; 0.04 + 0.90 + 0     = <span class="hl">3.62</span>
+  &Vert;U&Vert;  = &radic;(1.96+0.04+0.01+0.81+0) = &radic;2.82 = 1.679
+  &Vert;C&Vert;  = &radic;(3.24+1.44+0.16+1.0+0.25) = &radic;6.09 = 2.468
+  cos      = 3.62 / (1.679 &middot; 2.468)            = <span class="hl">0.875</span>
+
+<span class="hl">Per-axis contributions</span>     (U<sub>d</sub>&middot;C<sub>d</sub> / (&Vert;U&Vert;&middot;&Vert;C&Vert;) = U<sub>d</sub>&middot;C<sub>d</sub> / 4.143)
+  Collaborative Creativity    2.52 / 4.143 = <span class="hl">+0.610</span>   &larr; #1 driver
+  Aesthetic Curiosity          0.90 / 4.143 = <span class="hl">+0.217</span>   &larr; #2 driver
+  Independent Studio           0.24 / 4.143 = +0.058
+  Numerical Confidence        &minus;0.04 / 4.143 = &minus;0.010
+  Lead-Orientation             0   / 4.143 =  0.000
+  &Sigma; = <span class="hl">0.875</span> &check;
+
+<span class="hl">Final score</span> &mdash; &alpha;=0.6, &beta;=0.3, &gamma;=0.1; AcademicFit=0.85, BudgetFit=0.62
+  Score = 0.6&middot;0.875 + 0.3&middot;0.85 + 0.1&middot;0.62
+        = 0.525 + 0.255 + 0.062               = <span class="hl">0.842</span>
+
+<span class="hl">Student-facing explanation</span>
+  Politecnico di Milano MDes is #1 because:
+    1. Collaborative Creativity (+0.610) &mdash; you +1.4&sigma;, program weights 1.8&times;
+    2. Aesthetic Curiosity    (+0.217) &mdash; you +0.9&sigma;, program weights 1.0&times;
+    3. Independent Studio      (+0.058) &mdash; you +0.2&sigma;, program weights 1.2&times;
+    </div>
+    <p class="case-note">This is the same arithmetic the recommendation service runs at request time, in vectorized form, across the full course database &mdash; top-k ranking plus per-rec explanation in one pass.</p>
+  </figure>
+
+  <aside class="decision">
+    <span class="dec-marker">Decision &middot; D-4.2.4.a</span>
+    <strong>Student-facing explanation depth.</strong> Counselor always sees top five contributing axes. For students: one, three, or five?
+    <span class="rec"><b>Recommend&nbsp;&middot;</b> Three axes &mdash; enough to feel substantive, not so many that it reads as defense.</span>
+  </aside>
+
+  <aside class="decision">
+    <span class="dec-marker">Decision &middot; D-4.2.4.b</span>
+    <strong>Negative-contribution visibility.</strong> When the student mildly misaligns with a program on some axis, do we surface that signal on the student side (helps objection-handling, can discourage) or only on the counselor side?
+    <span class="rec"><b>Recommend&nbsp;&middot;</b> Counselor-only. Students see positive evidence only; counselors see positive+negative so they can preempt objections in conversation.</span>
+  </aside>
+
+  <div class="open-decisions">
+    <p>Open Decisions &mdash; this chapter</p>
+    <ul>
+      <li><b>D-4.1.2</b> License existing item bank vs. author/calibrate from scratch.</li>
+      <li><b>D-4.1.3</b> Randomesque vs. Sympson&ndash;Hetter exposure control from launch.</li>
+      <li><b>D-4.1.6</b> Session-clock cap: 45 min with resume vs. 60 min without.</li>
+      <li><b>D-4.1.7</b> Auto-ship LLM-generated items with &kappa; gate vs. human review per batch.</li>
+      <li><b>D-4.1.7.b</b> LLM vendor preference vs. provider-agnostic with quarterly rotation.</li>
+      <li><b>D-4.2.2</b> Two-week cold-onboarding SLA committed in SOW or best-effort.</li>
+      <li><b>D-4.2.3</b> Outcome data feed: committed monthly or in-production only.</li>
+      <li><b>D-4.2.4.a</b> Student-facing explanation depth: 1 / 3 / 5 axes.</li>
+      <li><b>D-4.2.4.b</b> Negative contributions: counselor-only or student-facing too.</li>
+    </ul>
+  </div>
+
+</div><!-- ════════════ 5. ARCHITECTURE ════════════ -->
+<div class="page">
+  <span class="section-num">Chapter 5</span>
+  <h2>Technical Architecture</h2>
+
+  <p>The architecture partitions cleanly along three columns &mdash; the client, the orchestration, and the data &mdash; bridged by an AI layer that fires only on demand. The MCAT loop runs in the Assessment Orchestrator; vector math and cosine ranking run in the Recommendation Service; engagement ingestion runs through a stateless webhook receiver whose only job is to write to Redis and trigger a score recompute. The AI/LLM layer is a separate service on purpose: deep-dive generation and rubric judging are bursty, stateless, and expensive, so isolating them keeps the rest of the system cheap to autoscale.</p>
+
+  <figure class="diagram">
+    <svg viewBox="0 0 780 420" xmlns="http://www.w3.org/2000/svg">
+      <text x="30" y="20" font-family="Inter, sans-serif" font-size="9" font-weight="700" letter-spacing="2" fill="#9E3B27">USER INTERFACES</text>
+      <text x="278" y="20" font-family="Inter, sans-serif" font-size="9" font-weight="700" letter-spacing="2" fill="#9E3B27">ORCHESTRATION &amp; APIs</text>
+      <text x="556" y="20" font-family="Inter, sans-serif" font-size="9" font-weight="700" letter-spacing="2" fill="#9E3B27">DATA &amp; INFRASTRUCTURE</text>
+      <line x1="265" y1="28" x2="265" y2="410" stroke="#EAE4D8" stroke-dasharray="3 4"/>
+      <line x1="545" y1="28" x2="545" y2="410" stroke="#EAE4D8" stroke-dasharray="3 4"/>
+
+      <!-- UI -->
+      <rect x="20" y="40" width="225" height="68" fill="none" stroke="#D4CEC2"/>
+      <text x="132" y="64" text-anchor="middle" font-family="Playfair Display, serif" font-size="12" font-weight="600" fill="#12141A">Student Assessment UI</text>
+      <text x="132" y="82" text-anchor="middle" font-family="Source Serif 4, serif" font-style="italic" font-size="10" fill="#8A8579">Next.js / React</text>
+      <text x="132" y="98" text-anchor="middle" font-family="Source Serif 4, serif" font-style="italic" font-size="9.5" fill="#9E3B27">HTTPS &rarr;</text>
+
+      <rect x="20" y="138" width="225" height="68" fill="none" stroke="#D4CEC2"/>
+      <text x="132" y="162" text-anchor="middle" font-family="Playfair Display, serif" font-size="12" font-weight="600" fill="#12141A">Counselor / Sales Dash</text>
+      <text x="132" y="180" text-anchor="middle" font-family="Source Serif 4, serif" font-style="italic" font-size="10" fill="#8A8579">Next.js / React</text>
+      <text x="132" y="196" text-anchor="middle" font-family="Source Serif 4, serif" font-style="italic" font-size="9.5" fill="#9E3B27">HTTPS &rarr;</text>
+
+      <rect x="20" y="236" width="225" height="68" fill="none" stroke="#D4CEC2"/>
+      <text x="132" y="260" text-anchor="middle" font-family="Playfair Display, serif" font-size="12" font-weight="600" fill="#12141A">Event QR Check-in</text>
+      <text x="132" y="278" text-anchor="middle" font-family="Source Serif 4, serif" font-style="italic" font-size="10" fill="#8A8579">Live Engagement</text>
+      <text x="132" y="294" text-anchor="middle" font-family="Source Serif 4, serif" font-style="italic" font-size="9.5" fill="#9E3B27">HTTPS &rarr;</text>
+
+      <!-- API -->
+      <rect x="280" y="40" width="245" height="56" fill="#F5E8E0" stroke="#9E3B27"/>
+      <text x="402" y="64" text-anchor="middle" font-family="Playfair Display, serif" font-size="12" font-weight="600" fill="#12141A">Assessment Orchestrator</text>
+      <text x="402" y="82" text-anchor="middle" font-family="Source Serif 4, serif" font-style="italic" font-size="10" fill="#4D525C">Node.js / Python &mdash; MCAT loop</text>
+
+      <rect x="280" y="138" width="245" height="56" fill="#F5E8E0" stroke="#9E3B27"/>
+      <text x="402" y="162" text-anchor="middle" font-family="Playfair Display, serif" font-size="12" font-weight="600" fill="#12141A">Recommendation Service</text>
+      <text x="402" y="180" text-anchor="middle" font-family="Source Serif 4, serif" font-style="italic" font-size="10" fill="#4D525C">vector math &middot; cosine &middot; attribution</text>
+
+      <rect x="280" y="236" width="245" height="56" fill="none" stroke="#D4CEC2"/>
+      <text x="402" y="260" text-anchor="middle" font-family="Playfair Display, serif" font-size="12" font-weight="600" fill="#12141A">Event &amp; Webhook Ingest</text>
+      <text x="402" y="278" text-anchor="middle" font-family="Source Serif 4, serif" font-style="italic" font-size="10" fill="#4D525C">live tracking APIs</text>
+
+      <rect x="280" y="320" width="245" height="56" fill="none" stroke="#9E3B27" stroke-dasharray="3 3"/>
+      <text x="402" y="344" text-anchor="middle" font-family="Playfair Display, serif" font-size="12" font-weight="600" fill="#12141A">AI / LLM Layer</text>
+      <text x="402" y="362" text-anchor="middle" font-family="Source Serif 4, serif" font-style="italic" font-size="10" fill="#9E3B27">deep-dive generator + rubric judge</text>
+
+      <!-- Data -->
+      <rect x="560" y="40" width="200" height="68" fill="#12141A" stroke="#12141A"/>
+      <text x="660" y="64" text-anchor="middle" font-family="Playfair Display, serif" font-size="12" font-weight="600" fill="#F4F1EA">PostgreSQL</text>
+      <text x="660" y="82" text-anchor="middle" font-family="Source Serif 4, serif" font-style="italic" font-size="10" fill="#9E3B27">profiles &middot; content</text>
+      <text x="660" y="98" text-anchor="middle" font-family="Source Serif 4, serif" font-style="italic" font-size="9.5" fill="#9E3B27">assessments</text>
+
+      <rect x="560" y="138" width="200" height="68" fill="#12141A" stroke="#12141A"/>
+      <text x="660" y="162" text-anchor="middle" font-family="Playfair Display, serif" font-size="12" font-weight="600" fill="#F4F1EA">Redis</text>
+      <text x="660" y="180" text-anchor="middle" font-family="Source Serif 4, serif" font-style="italic" font-size="10" fill="#9E3B27">live engagement</text>
+      <text x="660" y="196" text-anchor="middle" font-family="Source Serif 4, serif" font-style="italic" font-size="9.5" fill="#9E3B27">&amp; score cache</text>
+
+      <rect x="560" y="236" width="200" height="68" fill="#12141A" stroke="#12141A"/>
+      <text x="660" y="260" text-anchor="middle" font-family="Playfair Display, serif" font-size="12" font-weight="600" fill="#F4F1EA">Cloud Object Storage</text>
+      <text x="660" y="278" text-anchor="middle" font-family="Source Serif 4, serif" font-style="italic" font-size="10" fill="#9E3B27">exported PDF reports</text>
+
+      <line x1="402" y1="96" x2="402" y2="135" stroke="#6E6557" stroke-dasharray="2 3"/>
+      <line x1="402" y1="194" x2="402" y2="232" stroke="#6E6557" stroke-dasharray="2 3"/>
+      <line x1="402" y1="292" x2="402" y2="316" stroke="#6E6557" stroke-dasharray="2 3"/>
+
+      <text x="20" y="404" font-family="Source Serif 4, serif" font-style="italic" font-size="10" fill="#8A8579">Figure 4. System architecture &mdash; three columns bridged by an on-demand AI layer.</text>
+    </svg>
+  </figure>
+
+  <h3>5.1 &mdash; The Four Layers</h3>
+  <p><strong>The client layer</strong> owns the student assessment UI, the counselor dashboard, and the admin console, all Next.js / React for responsive real-time interfaces. <strong>The API layer</strong> owns the assessment orchestrator (baseline delivery, D-optimal selection, EAP, stopping rule), the recommendation service (vector math, cosine, attribution), and the engagement service (real-time event processing). <strong>The AI layer</strong> is LLM-only and stateless &mdash; invoked when the MIRT loop flags a high-variance trait, never on the hot path. <strong>The data layer</strong> is PostgreSQL for durable state, Redis for the live engagement &amp; score cache that feeds the dashboards during events, and cloud object storage for student-facing PDF reports exported on lock.</p>
+
+  <aside class="decision">
+    <span class="dec-marker">Decision &middot; D-5.1</span>
+    <strong>Existing CRM / event-management stack to integrate with, or greenfield deployment?</strong>
+    <span class="rec"><b>Recommend&nbsp;&middot;</b> Greenfield unless the client specifies a system to integrate &mdash; bringing in an external CRM in Phase&nbsp;1 imposes a calendar cost we want to defer to Phase&nbsp;3 if at all.</span>
+  </aside>
+
+  <div class="open-decisions">
+    <p>Open Decisions &mdash; this chapter</p>
+    <ul>
+      <li><b>D-5.1</b> Existing CRM/event-stack integration vs. greenfield.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ════════════ 6. COMMAND CENTER & ENGAGEMENT ════════════ -->
+<div class="page">
+  <span class="section-num">Chapter 6</span>
+  <h2>Command Center &amp; Engagement</h2>
+
+  <p class="epigraph">A name on a list is not a lead. A name with a real engagement score &mdash; &lsquo;they checked in at the fair six minutes ago, opened their report yesterday, and spent eleven seconds on the recommendation section&rsquo; &mdash; is.</p>
+
+  <p>The command center turns physical and digital touchpoints into a rolling per-student score that decays with time and accrues with depth. <strong>Physical events</strong> are tagged by QR or badge check-in at seminars, workshops, and education fairs; the live dashboard surfaces who is in the room <em>right now</em>, ranked by psychometric-fit score, so a counselor can walk to the high-fit student without waiting for an admin to email a list around.<strong> Digital touchpoints</strong> &mdash; webinar attendance, portal logins, report opens and time-on-section &mdash; are timestamped and weighted by significance. The <strong>engagement score</strong> itself blends recency, frequency, and depth; a student goes cold over time and the queue reshuffles to surface whoever is warmest. Default decay halving time is fourteen days, long enough that a fortnight-of-silence lead is still surfaced but no longer top-of-queue.</p>
+
+  <table>
+    <thead><tr><th style="width:30%">Feature</th><th style="width:70%">Description</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Unified Student Record</strong></td><td>Assessment results, trait confidence scores, engagement score, and academic profile in a single view &mdash; no tab-switching, no system-hopping.</td></tr>
+      <tr><td><strong>Lead Prioritization</strong></td><td>Auto-ranked queue by engagement score and psychometric fit confidence, with round-robin routing across counselors during peak events.</td></tr>
+      <tr><td><strong>Conversation Aids</strong></td><td>AI-generated talking points based on the student&rsquo;s profile; explanation evidence (&sect;4.2.4) for objection handling; full interaction history log for continuity across team members.</td></tr>
+    </tbody>
+  </table>
+
+  <aside class="decision">
+    <span class="dec-marker">Decision &middot; D-6.1</span>
+    <strong>Engagement-score decay halving time.</strong> Default 14 days. Alternatively: per-channel (physical-event touches decay slower than webinar attendance).
+    <span class="rec"><b>Recommend&nbsp;&middot;</b> 14 days uniform in Phase&nbsp;1 &mdash; we can split by channel in Phase&nbsp;3 once we have real per-channel decay data to tune against.</span>
+  </aside>
+
+  <div class="open-decisions">
+    <p>Open Decisions &mdash; this chapter</p>
+    <ul>
+      <li><b>D-6.1</b> Decay halving time: 14 days uniform vs. per-channel.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ════════════ 7. METRICS & ROADMAP ════════════ -->
+<div class="page">
+  <span class="section-num">Chapter 7</span>
+  <h2>Success Metrics &amp; Roadmap</h2>
+
+  <p>Three KPIs carry the platform&rsquo;s success story; everything else is operational hygiene. The first measures whether the adaptive format actually reduces drop-off &mdash; the static-baseline completion rate of around sixty percent is the number to beat. The second measures whether the adaptivity respects the student&rsquo;s time; if median time-to-complete is not meaningfully below the static 45&ndash;60 minutes, the loop is mis-calibrated and the trailing-trait deep-dive is over-firing. The third is the only commercial measure that matters &mdash; whether the recommendations translate to enrollments at or above the client&rsquo;s current conversion baseline.</p>
+
+  <table>
+    <thead><tr><th style="width:30%">Metric</th><th style="width:50%">Why it matters</th><th style="width:20%">Target</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Assessment Completion Rate</strong></td><td>Direct read on whether the adaptive format reduces drop-off versus a static form.</td><td>&gt; 85% (vs. ~60% static baseline)</td></tr>
+      <tr><td><strong>Median Time-to-Complete</strong></td><td>Should land meaningfully below the ~45&ndash;60 min a static 170-item form takes.</td><td>&lt; 40 min confident profile; &lt; 55 min with deep-dive</td></tr>
+      <tr><td><strong>Lead-to-Enrollment Rate</strong></td><td>The ultimate commercial measure: do recommendations translate into enrollments.</td><td>Beat client&rsquo;s current conversion baseline by &ge; 20%</td></tr>
+    </tbody>
+  </table>
+
+  <h3>7.2 &mdash; Phased Roadmap</h3>
+
+  <p>The three phases mirror the three core upgrades and sequence them so that each phase delivers a usable product to the client. <strong>Phase 1</strong> ships the M2PL calibration, the MCAT loop (D-optimal + EAP + stopping rule), Recommendation Engine v1 (cosine with cold-start priors), a basic student report, and a basic counselor dashboard &mdash; on PostgreSQL plus a report exporter. By the end of Phase&nbsp;1 the platform is in production and earning. <strong>Phase&nbsp;2</strong> adds the LLM deep-dive layer (free-text Bayesian scoring with &kappa; calibration), engagement scoring from digital touchpoints, lead scoring and round-robin routing, and the explainability layer (top-three contributing axes). Phase&nbsp;2 is where the platform becomes <em>intelligent</em> rather than just adaptive. <strong>Phase&nbsp;3</strong> adds live physical-event QR/badge tracking, full command-center analytics, outcome-data weight retuning on the recommendation weights, Stage-3 contrastive refinement of framework projections (automatic when pilot N &ge; 500), and Sympson&ndash;Hetter exposure control if exposure statistics demand it. Phase&nbsp;3 is where the platform scales.</p>
+
+  <p>One note on what we removed from the prior version&rsquo;s metric list: the &ldquo;recommendation confidence / auto-flag for manual review&rdquo; KPI has been dropped. Every recommendation is explainable and auto-shipped; manual review is reserved for the LLM deep-dive &kappa; drift check in &sect;4.1.7, which is an ops metric on the LLM judge itself, not on the recommendation engine. Folding both under one KPI conflated two different things and was confusing reviewers.</p>
+
+</div>
+
+<!-- ════════════ 8. OPEN DECISIONS INDEX ════════════ -->
+<div class="page">
+  <span class="section-num">Chapter 8</span>
+  <h2>Open Decisions &mdash; Workshop Tracker</h2>
+
+  <p class="epigraph">Tick a box. We update the build sequence. The decisions are the calendar &mdash; the rest is execution.</p>
+
+  <p>Each decision needed from the client to unblock build, with the recommendation from MVP Daddy Labs and the chapter where it originates. The recomm column is not binding &mdash; the client amends at will &mdash; but it represents our read of where the technical evidence lands before negotiations open.</p>
+
+  <table>
+    <thead><tr><th style="width:10%">ID</th><th style="width:46%">Decision</th><th style="width:28%">Recommendation</th><th style="width:16%">Chapter</th></tr></thead>
+    <tbody>
+      <tr><td><strong>D-1.1</strong></td><td>Confirm three-upgrade scope and three-phase sequencing.</td><td>Accept as proposed</td><td>&sect;1 / &sect;7.2</td></tr>
+      <tr><td><strong>D-2.1</strong></td><td>Confirm the three-failure framing matches lived experience.</td><td>Accept as proposed</td><td>&sect;2</td></tr>
+      <tr><td><strong>D-3.1</strong></td><td>Confirm four-pillar split; nothing dropped or merged.</td><td>Accept as proposed</td><td>&sect;3</td></tr>
+      <tr><td><strong>D-4.1.2</strong></td><td>License existing 170-item bank vs. author/calibrate from scratch.</td><td>License if available &mdash; saves 8&ndash;12 weeks</td><td>&sect;4.1.2</td></tr>
+      <tr><td><strong>D-4.1.3</strong></td><td>Randomesque vs. Sympson&ndash;Hetter exposure control from launch.</td><td>Randomesque in Phase&nbsp;1; promote to S&ndash;H if exposure stats demand</td><td>&sect;4.1.3</td></tr>
+      <tr><td><strong>D-4.1.6</strong></td><td>Session-clock cap: 45 min with resume-later vs. 60 min without.</td><td>45 min + resume-later</td><td>&sect;4.1.6</td></tr>
+      <tr><td><strong>D-4.1.7</strong></td><td>LLM item review: auto-ship with &kappa; gate vs. human review per batch.</td><td>Auto-ship + &kappa; &ge; 0.6 gate, flag-and-review weekly</td><td>&sect;4.1.7</td></tr>
+      <tr><td><strong>D-4.1.7.b</strong></td><td>LLM vendor preference vs. provider-agnostic with quarterly rotation.</td><td>Provider-agnostic, &kappa; is ground truth</td><td>&sect;4.1.7</td></tr>
+      <tr><td><strong>D-4.2.2</strong></td><td>Two-week cold-onboarding SLA: SOW-committed or best-effort.</td><td>Commit in SOW</td><td>&sect;4.2.2</td></tr>
+      <tr><td><strong>D-4.2.3</strong></td><td>Outcome data feed: committed monthly or in-production only.</td><td>Monthly export from Phase&nbsp;2</td><td>&sect;4.2.3</td></tr>
+      <tr><td><strong>D-4.2.4.a</strong></td><td>Student-facing explanation depth: 1 / 3 / 5 contributing axes.</td><td>Three axes</td><td>&sect;4.2.4</td></tr>
+      <tr><td><strong>D-4.2.4.b</strong></td><td>Negative contributions: counselor-only or also student-facing.</td><td>Counselor-only</td><td>&sect;4.2.4</td></tr>
+      <tr><td><strong>D-5.1</strong></td><td>Existing CRM/event-stack integration vs. greenfield.</td><td>Greenfield unless client specifies</td><td>&sect;5.1</td></tr>
+      <tr><td><strong>D-6.1</strong></td><td>Engagement decay halving time: 14 days uniform vs. per-channel.</td><td>14 days uniform</td><td>&sect;6</td></tr>
+    </tbody>
+  </table>
+
+  <div class="pullquote">
+    &ldquo;The static questionnaire treats the confident and the confused identically. Everything in this platform traces back to that being unacceptable.&rdquo;
+    <cite>Engine thesis, &sect;2</cite>
+  </div>
+
+  <p>Upon alignment on the decisions above, MVP Daddy Labs will deliver a detailed technical specification, an item-bank calibration plan, and a sprint-level development schedule within two weeks. A prototype of the MCAT loop &mdash; with the LLM deep-dive off-ramp &mdash; can be available for stakeholder review within four weeks of kickoff.</p>
+
+  <div class="imprint">MVP&nbsp;Daddy&nbsp;Labs &nbsp;&middot;&nbsp; Confidential &nbsp;&middot;&nbsp; PRD&nbsp;v1.2 &nbsp;&middot;&nbsp; July&nbsp;2026</div>
+</div>
+
+</body>
+</html>

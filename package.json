@@ -1,0 +1,12 @@
+{
+  "name": "collaborate",
+  "version": "1.0.0",
+  "description": "Collaborate — live document review platform. MVP daddy initiative.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
